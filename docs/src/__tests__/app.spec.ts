@@ -149,7 +149,7 @@ describe('V4War Multi-Page App', () => {
     expect(wrapper.find('[data-testid="protocol-empty"]').exists()).toBe(true)
 
     await wrapper.get('[data-testid="protocol-reset"]').trigger('click')
-    expect(grid.findAll('.protocol-card')).toHaveLength(28)
+    expect(grid.findAll('.protocol-card')).toHaveLength(31)
 
     await wrapper.get('[data-testid="nav-link-download"]').trigger('click')
     expect(wrapper.findAll('h1')).toHaveLength(1)

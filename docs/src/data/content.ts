@@ -46,10 +46,80 @@ export const SCREENSHOT_SHOWCASE: ScreenshotShowcaseItem[] = [
     file: 'screenshots/home-screen.webp',
     title: { en: 'Compact Bento Home', tr: 'Kompakt Bento Ana Ekran' },
     caption: {
-      en: 'Live speed, CPU/RAM/Connections charts, IP privacy toggle, quick diagnostics & status dock.',
+      en: 'Live speed, CPU/RAM/Connections sparklines, IP privacy toggle, quick diagnostics & status dock.',
       tr: 'Canlı hız, CPU/RAM/Bağlantı grafikleri, IP gizleme, hızlı tanı testleri ve durum kartı.',
     },
     docRoute: '/docs/overview',
+  },
+  {
+    id: 'profiles',
+    file: 'screenshots/profiles-list.webp',
+    title: { en: 'Profiles & Unlock Checks', tr: 'Profiller ve Kilit Kontrolleri' },
+    caption: {
+      en: 'Unified Sing-box & Xray profiles with latency pills, traffic totals & streaming/AI badges.',
+      tr: 'Gecikme rozetleri, trafik sayaçları ve yayın/AI kilit simgeleriyle Sing-box & Xray profilleri.',
+    },
+    docRoute: '/docs/protocols-subscriptions',
+  },
+  {
+    id: 'plugins',
+    file: 'screenshots/protocol-plugins.webp',
+    title: { en: 'Protocol Plugins (7 Engines)', tr: 'Protokol Eklentileri (7 Motor)' },
+    caption: {
+      en: 'F-Droid-friendly modular Tor, DNSTT, Juicity, Mieru, NaiveProxy, MasterDNS & SlipNet APKs with SHA-256 OTA.',
+      tr: 'F-Droid uyumlu modüler Tor, DNSTT, Juicity, Mieru, NaiveProxy, MasterDNS ve SlipNet eklentileri + SHA-256 OTA.',
+    },
+    docRoute: '/docs/protocols-subscriptions',
+  },
+  {
+    id: 'adblock',
+    file: 'screenshots/adblock-overview.webp',
+    title: { en: 'AdBlock & DNS Guard', tr: 'AdBlock ve DNS Koruması' },
+    caption: {
+      en: '414,000+ active rules, live blocked query stats, whitelist manager & 24H/7D/30D DNS charts.',
+      tr: '414.000+ aktif kural, engellenen sorgu istatistikleri, beyaz liste ve 24S/7G/30G DNS grafikleri.',
+    },
+    docRoute: '/docs/backup-troubleshooting',
+  },
+  {
+    id: 'adblock-filters',
+    file: 'screenshots/adblock-filters.webp',
+    title: { en: '103 Filter Lists', tr: '103 Filtre Listesi' },
+    caption: {
+      en: 'Built-in AdGuard, EasyList & Hagezi filter catalog with search, category chips & custom rules.',
+      tr: 'Arama, kategori filtreleri ve özel kurallarla yerleşik AdGuard, EasyList ve Hagezi kataloğu.',
+    },
+    docRoute: '/docs/backup-troubleshooting',
+  },
+  {
+    id: 'tools',
+    file: 'screenshots/tools-network.webp',
+    title: { en: '16-in-1 Network Toolbox', tr: '16’sı 1 Arada Ağ Araçları' },
+    caption: {
+      en: 'Hotspot Share, Traffic Usage, DNS Leak, STUN NAT, Local Ping, Connectivity Test, Traceroute & iPerf3.',
+      tr: 'Hotspot Paylaşım, Trafik, DNS Sızıntı, STUN NAT, Yerel Ping, Bağlantı Testi, Traceroute ve iPerf3.',
+    },
+    docRoute: '/docs/network-toolbox',
+  },
+  {
+    id: 'tools-more',
+    file: 'screenshots/tools-network-more.webp',
+    title: { en: 'DNS Benchmark, SNI & GPS', tr: 'DNS Benchmark, SNI ve GPS' },
+    caption: {
+      en: 'DNS Latency Benchmark, SNI Zero-Rating Scanner, Port Scanner, IP/DNS Lookup, Radio & GPS Locator.',
+      tr: 'DNS Benchmark, SNI Zero-Rating Tarayıcı, Port Tarayıcı, IP/DNS Sorgu, Radyo ve GPS Konum Belirleyici.',
+    },
+    docRoute: '/docs/network-toolbox',
+  },
+  {
+    id: 'logs',
+    file: 'screenshots/logs-viewer.webp',
+    title: { en: 'Multi-Core Log Viewer', tr: 'Çok Çekirdekli Günlükler' },
+    caption: {
+      en: 'Filter All / sing-box / Xray / App logs by severity or regex and share sanitized crash bundles.',
+      tr: 'Tümü / sing-box / Xray / Uygulama günlüklerini seviye veya regex ile filtreleyin.',
+    },
+    docRoute: '/docs/backup-troubleshooting',
   },
   {
     id: 'appearance',
@@ -60,16 +130,6 @@ export const SCREENSHOT_SHOWCASE: ScreenshotShowcaseItem[] = [
       tr: 'Canlı Önizleme kartı, Yüzey Stilleri, Monokrom Temalar, Özel Paletler ve Material Original.',
     },
     docRoute: '/docs/appearance-theme-studio',
-  },
-  {
-    id: 'tools',
-    file: 'screenshots/tools-network.webp',
-    title: { en: 'Network & Tools Suite', tr: 'Ağ ve Araçlar Paketi' },
-    caption: {
-      en: 'Cellular Radio, Interfaces, IP Lookup, DNS Lookup, Local Ping, Connectivity Test & Traffic.',
-      tr: 'Hücresel Radyo, Arayüzler, IP & DNS Sorgulama, Yerel Ping, Bağlantı Testi ve Trafik Analizi.',
-    },
-    docRoute: '/docs/network-toolbox',
   },
   {
     id: 'hotspot',
@@ -90,6 +150,16 @@ export const SCREENSHOT_SHOWCASE: ScreenshotShowcaseItem[] = [
       tr: 'Etkileşimli LAN Proxy Başlat/Durdur, Port ve Kimlik Doğrulama, Masaüstü Oto Bağlan ve Paylaşım.',
     },
     docRoute: '/docs/local-proxy-desktop',
+  },
+  {
+    id: 'backup',
+    file: 'screenshots/backup-webdav.webp',
+    title: { en: 'Encrypted Backup & WebDAV', tr: 'Şifreli Yedekleme ve WebDAV' },
+    caption: {
+      en: 'Password-protected .v4wbackup & legacy .thrbackup archives synced safely via WebDAV.',
+      tr: 'Parola korumalı .v4wbackup ve .thrbackup arşivleri ile güvenli WebDAV senkronizasyonu.',
+    },
+    docRoute: '/docs/backup-troubleshooting',
   },
 ]
 
@@ -118,8 +188,8 @@ export const SITE_COPY = {
       tr: 'VPN ve Proxy Motoru.',
     },
     description: {
-      en: 'Built upon unified Sing-box & Xray cores with a rootless Shizuku TUN Hotspot Share suite, a 10-in-1 Network Diagnostics Toolbox, Material 3 Expressive Pure AMOLED UI, and hardened TLS fragmentation out of the box.',
-      tr: 'Birleşik Sing-box ve Xray çekirdekleri üzerinde; rootsuz Shizuku TUN Hotspot paylaşım paketi, 10’u 1 Arada Ağ Tanılama Araç Kutusu, Material 3 Expressive Saf AMOLED arayüzü ve varsayılan TLS kayıt parçalama ile güçlendirildi.',
+      en: 'Built upon unified V4WarCore (Sing-box & Xray) with 7 modular F-Droid-friendly protocol plugins, AdBlock & DNS Guard (103 lists), a 16-in-1 Network Diagnostics Toolbox, rootless Shizuku TUN Hotspot Share, and Material 3 Expressive UI.',
+      tr: 'Birleşik V4WarCore (Sing-box & Xray) üzerinde; F-Droid uyumlu 7 modüler protokol eklentisi, AdBlock & DNS Koruması (103 liste), 16’sı 1 Arada Ağ Tanılama Araç Kutusu, rootsuz Shizuku TUN Hotspot paylaşımı ve Material 3 Expressive arayüzü ile güçlendirildi.',
     },
     ctaPrimary: {
       en: 'Download APK',
@@ -138,10 +208,10 @@ export const SITE_COPY = {
       tr: 'GitHub',
     },
     metrics: [
-      { value: '28+', label: { en: 'Protocols & Transports', tr: 'Protokol ve Aktarım' } },
-      { value: '10-in-1', label: { en: 'Diagnostic Toolbox', tr: 'Ağ Tanılama Aracı' } },
+      { value: '31+', label: { en: 'Protocols & Plugins', tr: 'Protokol ve Eklenti' } },
+      { value: '16-in-1', label: { en: 'Diagnostic Toolbox', tr: 'Ağ Tanılama Aracı' } },
+      { value: '7 APKs', label: { en: 'Multi-ABI Plugins', tr: 'Çoklu-ABI Eklenti' } },
       { value: 'UID 2000', label: { en: 'Rootless Shizuku TUN', tr: 'Rootsuz Shizuku TUN' } },
-      { value: 'API 24–35', label: { en: 'Android 7.0–15 + TV', tr: 'Android 7.0–15 + TV' } },
     ],
     phoneTabLive: { en: 'Live App UI', tr: 'Canlı Arayüz' },
     phoneTabShot: { en: 'Real Screens', tr: 'Gerçek Ekranlar' },
@@ -188,22 +258,22 @@ export const SITE_COPY = {
       },
       {
         id: 'explore',
-        badge: '10 TOOLS · 28+ PROTOCOLS',
+        badge: '16 TOOLS · 31+ PROTOCOLS',
         title: { en: 'Hotspot, Toolbox & Protocols Lab', tr: 'Hotspot, Ağ Araçları ve Protokol Lab' },
         desc: {
-          en: 'Compare Auto, Shizuku TUN, Root iptables & LAN Proxy backends, inspect all 10 diagnostic tools, and filter 28+ protocols.',
-          tr: 'Auto, Shizuku TUN, Root iptables ve LAN Proxy motorlarını kıyaslayın, 10 ağ aracını ve 28+ protokolü filtreleyin.',
+          en: 'Compare Auto, Shizuku TUN, Root iptables & LAN Proxy backends, inspect all 16 diagnostic tools, and filter 31+ native & plugin protocols.',
+          tr: 'Auto, Shizuku TUN, Root iptables ve LAN Proxy motorlarını kıyaslayın, 16 ağ aracını ve 31+ yerleşik/eklenti protokolünü filtreleyin.',
         },
         cta: { en: 'Open Explorer', tr: 'Laboratuvarı Aç' },
         route: '/explore',
       },
       {
         id: 'download',
-        badge: 'SHA-256 · SHIZUKU UPDATER',
-        title: { en: 'Verified APKs & Source Build', tr: 'Doğrulanmış APK ve Kaynak Derleme' },
+        badge: 'OSS & F-DROID · SHA-256',
+        title: { en: 'Verified APKs, Plugins & Source', tr: 'Doğrulanmış APK, Eklenti ve Kaynak' },
         desc: {
-          en: 'Grab arm64-v8a, armeabi-v7a, or x86_64 builds synced live from GitHub Releases with SHA256SUMS and Shizuku silent updates.',
-          tr: 'GitHub Releases’tan canlı çekilen arm64-v8a, armeabi-v7a ve x86_64 paketlerini SHA256SUMS doğrulamasıyla indirin.',
+          en: 'Grab arm64-v8a, armeabi-v7a, or x86_64 builds synced from GitHub Releases plus modular Tor, DNSTT, Juicity, Mieru, Naive, MasterDNS & SlipNet plugins.',
+          tr: 'GitHub Releases’tan canlı çekilen arm64-v8a, armeabi-v7a ve x86_64 paketleri ile modüler Tor, DNSTT, Juicity, Mieru, Naive, MasterDNS ve SlipNet eklentilerini edinin.',
         },
         cta: { en: 'Get V4War APK', tr: 'APK İndir' },
         route: '/download',
@@ -258,14 +328,14 @@ export const SITE_COPY = {
     ],
   },
   toolbox: {
-    eyebrow: { en: '10-in-1 Network Toolbox', tr: '10’u 1 Arada Ağ Araç Kutusu' },
+    eyebrow: { en: '16-in-1 Network Toolbox', tr: '16’sı 1 Arada Ağ Araç Kutusu' },
     title: {
       en: 'Built-in Diagnostic Engines Under Tools → Network.',
-      tr: 'Araçlar → Ağ Altında On Yerleşik Tanılama Motoru.',
+      tr: 'Araçlar → Ağ Altında On Altı Yerleşik Tanılama Motoru.',
     },
     subtitle: {
-      en: 'Verify routing integrity, detect DNS leaks, classify NAT behavior via RFC 5389/5780 STUN, and compare proxy vs direct physical egress in one Material 3 workspace.',
-      tr: 'Yönlendirme bütünlüğünü doğrulayın, DNS sızıntılarını tespit edin, RFC 5389/5780 STUN ile NAT tipini ölçün ve proxy ile fiziksel çıkışı tek ekranda kıyaslayın.',
+      en: 'Verify routing integrity, detect DNS leaks, classify NAT via STUN, benchmark DNS, scan ports/SNI, run iPerf3/traceroute, and monitor traffic or GNSS coordinates in one Material 3 workspace.',
+      tr: 'Yönlendirme bütünlüğünü doğrulayın, DNS sızıntılarını tespit edin, STUN ile NAT tipini ölçün, DNS kıyaslayın, port/SNI tarayın ve iPerf3, traceroute veya GPS konumu tek ekranda inceleyin.',
     },
   },
   studio: {
@@ -291,14 +361,14 @@ export const SITE_COPY = {
     compareShotLabel: { en: 'Compare with Real App Screen', tr: 'Gerçek Uygulama Ekranıyla Kıyasla' },
   },
   protocols: {
-    eyebrow: { en: 'Protocols & Subscriptions', tr: 'Protokoller ve Abonelikler' },
+    eyebrow: { en: 'Native & Modular Plugin Protocols', tr: 'Yerleşik ve Modüler Eklenti Protokolleri' },
     title: {
-      en: '28+ Protocols & Smart Outbounds in One Unified Core.',
-      tr: 'Tek Çekirdekte 28+ Protokol ve Akıllı Çıkışlar.',
+      en: '31+ Protocols Across V4WarCore & 7 External Plugins.',
+      tr: 'V4WarCore ve 7 Harici Eklentiyle 31+ Protokol.',
     },
     subtitle: {
-      en: 'Supports Sing-box JSON, Xray, standard share links, v2rayN, Shadowsocks, Clash outbound import, Happ routing import, custom subscription SNI, and deeplinks.',
-      tr: 'Sing-box JSON, Xray, standart paylaşım linkleri, v2rayN, Shadowsocks, Clash çıkış içe aktarma, Happ yönlendirme içe aktarma, özel abonelik SNI ve deeplink desteği.',
+      en: 'Supports Sing-box JSON, Xray (XHTTP, mKCP, FinalMask), Tailscale/Headscale, WARP MASQUE, Snell v4/v6, OpenVPN, OpenConnect, plus 7 F-Droid-friendly multi-ABI protocol plugins with in-app SHA-256 OTA updates.',
+      tr: 'Sing-box JSON, Xray (XHTTP, mKCP, FinalMask), Tailscale/Headscale, WARP MASQUE, Snell v4/v6, OpenVPN, OpenConnect ve uygulama içi SHA-256 OTA güncelleyicili 7 F-Droid uyumlu çoklu-ABI protokol eklentisi.',
     },
     searchPlaceholder: {
       en: 'Filter protocols (e.g. VLESS, Hysteria, DNSTT, WireGuard)...',
@@ -335,17 +405,24 @@ export const SITE_COPY = {
         },
       },
       {
-        title: { en: 'Zero-Rating Route Proxy Hops & Custom SNI', tr: 'Rota Proxy Atlamaları ve Özel SNI' },
+        title: { en: 'External Protocol Plugins (7 Engines)', tr: 'Harici Protokol Eklentileri (7 Motor)' },
         desc: {
-          en: 'Per-group landing/front proxy inheritance on route rules, custom subscription SNI override, and Auto Selector multi-group ranking.',
-          tr: 'Rota kurallarında grup iniş/ön proxy devralma, abonelik bazlı özel SNI ezme ve çoklu grup Otomatik Seçici sıralaması.',
+          en: 'Tor 0.4.9.18, DNSTT, Juicity, Mieru, NaiveProxy, MasterDNS & SlipNet ship as separate multi-ABI APKs so the main app stays F-Droid friendly, with in-app SHA-256 OTA updates.',
+          tr: 'Tor 0.4.9.18, DNSTT, Juicity, Mieru, NaiveProxy, MasterDNS ve SlipNet ayrı çoklu-ABI APK olarak sunulur; F-Droid uyumludur ve uygulama içi SHA-256 OTA güncellemelerini destekler.',
+        },
+      },
+      {
+        title: { en: 'AdBlock & DNS Guard (414K+ Rules)', tr: 'AdBlock ve DNS Koruması (414K+ Kural)' },
+        desc: {
+          en: '103 curated filter lists (AdGuard, EasyList, Hagezi), whitelist rules, 24H/7D/30D DNS activity telemetry, and per-app bypass controls.',
+          tr: '103 hazır filtre listesi (AdGuard, EasyList, Hagezi), beyaz liste kuralları, 24S/7G/30G DNS etkinlik grafiği ve uygulama bazlı bypass kontrolü.',
         },
       },
       {
         title: { en: 'Sanitized Backups & Daily Upstream Sync', tr: 'Temizlenmiş Yedekler ve Günlük Upstream Sync' },
         desc: {
-          en: 'Cross-platform .thrbackup with WebDAV sync and automatic HotspotBackupSanitizer credential stripping, plus daily automated rebase onto upstream.',
-          tr: 'WebDAV senkronizasyonlu .thrbackup yedekleri, otomatik gizli veri temizliği (HotspotBackupSanitizer) ve günlük otomatik upstream senkronizasyonu.',
+          en: 'Encrypted .v4wbackup & legacy .thrbackup with WebDAV sync and automatic HotspotBackupSanitizer credential stripping, plus daily automated rebase onto upstream.',
+          tr: 'Şifreli .v4wbackup / .thrbackup ve WebDAV senkronizasyonu, otomatik gizli veri temizliği (HotspotBackupSanitizer) ve günlük otomatik upstream senkronizasyonu.',
         },
       },
     ],
@@ -670,11 +747,137 @@ export const TOOLBOX_ITEMS: ToolboxItem[] = [
       ],
     },
   },
+  {
+    id: 'traceroute',
+    title: { en: 'Traceroute', tr: 'Traceroute' },
+    badge: 'HOP TRACE',
+    summary: {
+      en: 'Multi-hop path tracer showing intermediate routers, per-hop RTT latency, and ASN / geolocation hops.',
+      tr: 'Ara yönlendiricileri, atlama başına RTT gecikmesini ve ASN / coğrafi konum bilgilerini gösteren yol izleme aracı.',
+    },
+    specs: {
+      en: ['Multi-hop RTT breakdown', 'Per-hop ASN & country lookup', 'Proxy & direct route visibility'],
+      tr: ['Çoklu atlama RTT ayrımı', 'Adım başı ASN ve ülke sorgulama', 'Proxy ve doğrudan rota görünürlüğü'],
+    },
+    sampleOutput: {
+      label: 'Traceroute · 1.1.1.1',
+      lines: [
+        '1  10.0.2.2       1.2 ms  LAN Gateway',
+        '2  185.x.x.1      14.8 ms DE · AS24940',
+        '3  1.1.1.1        18.4 ms Cloudflare Anycast',
+      ],
+    },
+  },
+  {
+    id: 'iperf3',
+    title: { en: 'iPerf3 Speed Test', tr: 'iPerf3 Hız Testi' },
+    badge: 'TCP / UDP',
+    summary: {
+      en: 'Built-in iPerf3 client supporting parallel TCP streams and UDP jitter / throughput measurements across your tunnel.',
+      tr: 'Tünel veya doğrudan hat üzerinden paralel TCP akışları ve UDP jitter / bant genişliği ölçen yerleşik iPerf3 istemcisi.',
+    },
+    specs: {
+      en: ['TCP & UDP throughput mode', 'Reverse download & parallel streams', 'Jitter & datagram loss telemetry'],
+      tr: ['TCP ve UDP aktarım modu', 'Ters indirme ve paralel akışlar', 'Jitter ve paket kaybı telemetrisi'],
+    },
+    sampleOutput: {
+      label: 'iPerf3 · iperf.example.com:5201',
+      lines: [
+        '[SUM] 0.0-10.0 sec  412 MBytes  345 Mbits/sec  sender',
+        '[SUM] 0.0-10.0 sec  408 MBytes  342 Mbits/sec  receiver',
+        'Transport: Proxy TUN · Retransmits: 2',
+      ],
+    },
+  },
+  {
+    id: 'dns-benchmark',
+    title: { en: 'DNS Benchmark', tr: 'DNS Kıyaslama' },
+    badge: 'DoH / DoT / DoQ',
+    summary: {
+      en: 'Concurrently benchmarks DoH, DoT, DoQ, and UDP resolvers with latency sorting and reliability comparison.',
+      tr: 'Birden fazla DoH, DoT, DoQ ve UDP DNS çözümleyicisini eşzamanlı test eder, gecikmeye göre sıralar.',
+    },
+    specs: {
+      en: ['DoH, DoT, DoQ & UDP presets', 'Concurrent batch latency probe', 'Direct vs Proxy DNS comparison'],
+      tr: ['DoH, DoT, DoQ ve UDP profilleri', 'Eşzamanlı toplu gecikme ölçümü', 'Doğrudan vs Proxy DNS kıyaslaması'],
+    },
+    sampleOutput: {
+      label: 'Benchmark · Ranked Fastest First',
+      lines: [
+        '#1 Cloudflare DoH    22 ms · 100% OK',
+        '#2 Quad9 DoT         31 ms · 100% OK',
+        '#3 AdGuard DoQ       38 ms · 100% OK',
+      ],
+    },
+  },
+  {
+    id: 'sni-scanner',
+    title: { en: 'SNI Zero-Rating Scanner', tr: 'SNI Zero-Rating Tarayıcı' },
+    badge: 'TLS / SNI',
+    summary: {
+      en: 'Tests candidate SNI hostnames over TLS/HTTPS to discover CDN-fronted or zero-rated endpoints on restrictive carrier networks.',
+      tr: 'Kısıtlı mobil operatör ağlarında CDN-fronted veya ücretsiz (zero-rated) çalışan alan adlarını tespit etmek için TLS/HTTPS SNI taraması yapar.',
+    },
+    specs: {
+      en: ['TLS ClientHello SNI probe', 'HTTP response status & latency', 'Custom domain list scanning'],
+      tr: ['TLS ClientHello SNI yoklaması', 'HTTP yanıt kodu ve gecikme', 'Özel alan adı listesi tarama'],
+    },
+    sampleOutput: {
+      label: 'SNI Scan · TLS 1.3 Reachable',
+      lines: [
+        '✓ cdn-edge.example   HTTP 200 · 44 ms (TLS 1.3)',
+        '✓ static.example     HTTP 301 · 51 ms (H2)',
+        '× blocked.example    Reset / Timeout',
+      ],
+    },
+  },
+  {
+    id: 'port-scanner',
+    title: { en: 'Port & Socket Scanner', tr: 'Port Tarayıcı' },
+    badge: 'TCP SCAN',
+    summary: {
+      en: 'Fast concurrent TCP port scanner with curated service presets and custom port range probes.',
+      tr: 'Hazır servis port setleri ve özelleştirilebilir port aralıklarıyla hızlı eşzamanlı TCP port tarayıcısı.',
+    },
+    specs: {
+      en: ['Common proxy & web port presets', 'Custom start-end port ranges', 'Concurrency-tuned async socket probe'],
+      tr: ['Yaygın proxy ve web port önayarları', 'Özel başlangıç-bitiş port aralığı', 'Yüksek eşzamanlı asenkron soket taraması'],
+    },
+    sampleOutput: {
+      label: 'Port Scan · target.example',
+      lines: [
+        'OPEN  443/tcp   HTTPS / TLS   (18 ms)',
+        'OPEN  8443/tcp  Alt HTTPS     (21 ms)',
+        'OPEN  22/tcp    SSH           (19 ms)',
+      ],
+    },
+  },
+  {
+    id: 'gps-locator',
+    title: { en: 'GPS Locator', tr: 'GPS Konum Belirleyici' },
+    badge: 'GNSS',
+    summary: {
+      en: 'Live GNSS and network location coordinate inspector showing latitude/longitude, accuracy, altitude, and bearing.',
+      tr: 'Enlem/boylam, doğruluk yarıçapı, yükseklik ve yön bilgilerini canlı gösteren GNSS konum aracı.',
+    },
+    specs: {
+      en: ['GPS & network provider readout', 'Accuracy, altitude & speed metrics', 'Non-network utility tool'],
+      tr: ['GPS ve ağ sağlayıcı okuması', 'Doğruluk, yükseklik ve hız metrikleri', 'Ağ dışı sistem tanılama aracı'],
+    },
+    sampleOutput: {
+      label: 'GNSS Fix · Fused Location',
+      lines: [
+        'Coords: 41.0082° N, 28.9784° E',
+        'Accuracy: 4.5 m · Alt: 39 m',
+        'Provider: fused · Updated just now',
+      ],
+    },
+  },
 ]
 
 export const PROTOCOLS: ProtocolItem[] = [
   { name: 'VLESS', category: 'proxy', badge: 'Reality / TLS' },
-  { name: 'Xray VLESS', category: 'proxy', badge: 'Xray Core' },
+  { name: 'Xray VLESS', category: 'proxy', badge: 'XHTTP / mKCP' },
   { name: 'VMess', category: 'proxy' },
   { name: 'Trojan', category: 'proxy' },
   { name: 'Shadowsocks', category: 'proxy' },
@@ -682,21 +885,24 @@ export const PROTOCOLS: ProtocolItem[] = [
   { name: 'HTTP(S)', category: 'proxy' },
   { name: 'ShadowTLS', category: 'proxy', badge: 'v3' },
   { name: 'AnyTLS', category: 'proxy' },
-  { name: 'NaïveProxy', category: 'proxy' },
+  { name: 'NaïveProxy', category: 'proxy', badge: 'Plugin' },
   { name: 'TrustTunnel', category: 'proxy' },
   { name: 'Hysteria 1/2', category: 'quic', badge: 'QUIC' },
   { name: 'TUIC', category: 'quic', badge: 'v5' },
-  { name: 'Juicity', category: 'quic' },
-  { name: 'Mieru', category: 'quic' },
-  { name: 'Snell', category: 'proxy' },
+  { name: 'Juicity', category: 'quic', badge: 'Plugin' },
+  { name: 'Mieru', category: 'quic', badge: 'Plugin' },
+  { name: 'Snell', category: 'proxy', badge: 'v4 / v6' },
   { name: 'WireGuard', category: 'tunnel', badge: 'WARP' },
   { name: 'AmneziaWG', category: 'tunnel', badge: 'Obfuscated' },
-  { name: 'MASQUE', category: 'tunnel', badge: 'HTTP/3' },
+  { name: 'MASQUE', category: 'tunnel', badge: 'WARP / H3' },
+  { name: 'Tailscale', category: 'tunnel', badge: 'Headscale' },
   { name: 'SSH', category: 'tunnel' },
-  { name: 'OpenVPN', category: 'tunnel' },
+  { name: 'OpenVPN', category: 'tunnel', badge: '.ovpn' },
   { name: 'OpenConnect', category: 'tunnel' },
-  { name: 'DNSTT / VayDNS', category: 'dns', badge: 'DNS Tunnel' },
-  { name: 'MasterDNS', category: 'dns', badge: 'DoH / DoT' },
+  { name: 'Tor', category: 'tunnel', badge: 'Plugin · Onion' },
+  { name: 'DNSTT / VayDNS', category: 'dns', badge: 'Plugin · DNS' },
+  { name: 'MasterDNS', category: 'dns', badge: 'Plugin · DoH' },
+  { name: 'SlipNet', category: 'dns', badge: 'Plugin · Rust' },
   { name: 'Direct', category: 'smart' },
   { name: 'Chain', category: 'smart', badge: 'Multi-Hop' },
   { name: 'Auto Selector', category: 'smart', badge: 'Multi-Group' },
@@ -736,12 +942,12 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: {
-      en: 'How are in-app updates verified and installed?',
-      tr: 'Uygulama içi güncellemeler nasıl doğrulanır ve kurulur?',
+      en: 'How are in-app updates & protocol plugins installed?',
+      tr: 'Uygulama içi güncellemeler ve protokol eklentileri nasıl kurulur?',
     },
     a: {
-      en: 'V4War checks v4war-update.json on GitHub Releases, verifies SHA-256 checksums and signing certificate pins, and can install updates silently in the background via Shizuku (or via Obtainium).',
-      tr: 'V4War, GitHub Releases üzerindeki v4war-update.json dosyasını okur, SHA-256 ve imza sertifikasını doğrular ve Shizuku üzerinden arka planda sessiz kurulum (veya Obtainium takibi) sunar.',
+      en: 'On OSS builds, V4War checks v4war-update.json and plugins-manifest.json on GitHub Releases, verifies SHA-256 checksums and permanent release signing keys, and installs via Shizuku or Android PackageInstaller. F-Droid builds open GitHub Releases cleanly in your browser.',
+      tr: 'OSS sürümlerinde V4War, GitHub Releases üzerindeki v4war-update.json ve plugins-manifest.json dosyalarını okuyup SHA-256 ve sabit imza anahtarını doğrular, Shizuku veya Android Sistem Yükleyicisi ile kurar. F-Droid sürümünde tarayıcıda GitHub Releases açılır.',
     },
   },
 ]

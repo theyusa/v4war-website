@@ -1,40 +1,42 @@
 ---
-title: Yedekleme, Upstream Sync ve Sorun Giderme
-description: Çapraz platform .thrbackup ve WebDAV senkronizasyonu, gizli veri temizliği, günlük upstream senkronizasyonu ve çözümler.
+title: AdBlock, Yedekleme, Günlükler ve Sorun Giderme
+description: AdBlock ve DNS Koruması (103 filtre listesi), şifreli .v4wbackup & WebDAV senkronizasyonu, çok çekirdekli günlükler ve sorun giderme rehberi.
 order: 12
 group: advanced
 ---
 
-# Yedekleme, Upstream Sync ve Sorun Giderme
+# AdBlock, Yedekleme, Günlükler ve Sorun Giderme
+
+## AdBlock ve DNS Koruması
+
+Yan çekmeceden **AdBlock** bölümünü açarak V4War içinde sistem geneli DNS ve alan adı filtrelemeyi etkinleştirin:
+
+- **103 Filtre Listesi (414.000+ Kural)** — **AdGuard Base / Mobile Ads**, **EasyList** ve **Hagezi** listelerini arama, kategori filtreleri ve **Şimdi Güncelle** senkronizasyonuyla hazır olarak sunar.
+- **Genel Bakış ve Telemetri** — Toplam engellenen sorguları, aktif kural sayısını, beyaz listeyi, **24S / 7G / 30G DNS Etkinliği** grafiğini ve uygulama bazlı bypass listesini yönetin.
+
+![V4War AdBlock Genel Bakış](../../public/screenshots/adblock-overview.webp)
+
+![V4War AdBlock Filtre Listeleri](../../public/screenshots/adblock-filters.webp)
 
 ## Çapraz platform yedekleme ve WebDAV
 
-`.thrbackup` arşivlerini dışa aktarmak veya geri yüklemek için **Araçlar → Yedekleme** ekranını açın:
+Şifreli `.v4wbackup` veya eski `.thrbackup` arşivlerini dışa aktarmak veya geri yüklemek için **Araçlar → Yedekleme** sekmesini açın:
 
-- **WebDAV Senkronizasyonu** — [theyusa/Throne](https://github.com/theyusa/Throne) masaüstü ile aynı yedek şemasını paylaşır; tüm cihazlarınızdaki yedekleri cihaz adı, platform ve sürüm bilgisiyle listeler.
-- **Otomatik Gizli Veri Temizliği** — `HotspotBackupSanitizer`, taşınabilir yedeklerde Hotspot/Proxy kimlik bilgilerini ve hassas anahtarları otomatik olarak temizler.
+- **Parolalı Şifreleme ve Seçici Yedek** — Profilleri, yönlendirme kurallarını ve ayarları ayrı ayrı seçin; [theyusa/Throne](https://github.com/theyusa/Throne) masaüstü ile aynı WebDAV listesini paylaşın.
+- **Otomatik Gizli Veri Temizliği** — `HotspotBackupSanitizer`, taşınabilir yedeklerde Hotspot/Proxy kimlik bilgilerini ve hassas anahtarları otomatik temizler.
 
-## Günlük otomatik upstream senkronizasyonu
+![V4War Yedekleme ve WebDAV](../../public/screenshots/backup-webdav.webp)
 
-V4War, `.github/workflows/sync-upstream.yml` iş akışıyla [throneproj/ThroneForAndroid](https://github.com/throneproj/ThroneForAndroid) ile sürekli güncel kalır:
+## Çok çekirdekli günlükler ve sorun giderme
 
-- Her gün **03:00 UTC** saatinde (veya manuel tetiklemeyle) çalışır.
-- Fork commit'lerini `upstream/main` üzerine rebase eder ve yayınlamadan önce `:app:testOssDebugUnitTest` testlerini doğrular.
+Yan çekmeceden **Loglar** ekranını açarak **Tümü**, **sing-box**, **Xray** ve **App** kayıtlarını seviye (`Debug`, `Info`, `Warning`, `Error`) veya regex ile filtreleyin ve güvenli tanı paketleri paylaşın.
 
-## Sorun giderme kontrol listesi
+![V4War Çok Çekirdekli Günlük Görüntüleyici](../../public/screenshots/logs-viewer.webp)
 
-### VPN başlamıyor veya trafik geçmiyor
-1. Çekirdeğin soket açabildiğini görmek için **Araçlar → Ağ → Local Ping** ve **IP Lookup** çalıştırın.
-2. TLS el sıkışma, Reality açık anahtar veya saat senkronizasyonu hataları için çekmecedeki **Loglar** ekranına bakın.
-3. **Ayarlar → DNS** bölümünü kontrol edin — Uzak DNS'in proxy üzerinden erişilebilir olduğundan emin olun.
+### Hızlı sorun giderme kontrol listesi
 
-### V4War arka planda kapanıyor
-- Pil optimizasyonunu **Kısıtlanmamış** yapın, uygulamayı Son Kullanılanlar ekranında kilitleyin ve **Bildirim** iznini açık tutun.
-
-### Shizuku Hotspot ekran kilidinden veya yeniden başlatmadan sonra duruyor
-- V4War'ın **Yerel ADB Otomatik Kurtarma** mekanizmasının Shizuku'yu otomatik canlandırabilmesi için Kablosuz Hata Ayıklama veya `adb tcpip 5555` açık olmalıdır.
-- `hev-socks5-tunnel` ve `UserService` günlükleri için **Hotspot ve Proxy Paylaşımı → Logs** sekmesini inceleyin.
-
-### DNS sızıntısı devam ediyor
-- **Araçlar → Ağ → DNS Sızıntı ve Fake-IP Testi**'ni çalıştırın.
-- Android sistem **Özel DNS** ayarını kapatın (veya uyumlu hale getirin) ve **Ayarlar → TUN / VPN** altında **Fake-IP** + **Strict Route** seçeneklerini etkinleştirin.
+1. **VPN başlamıyor veya trafik geçmiyor:** **Araçlar → Ağ → Yerel Ping** ve **IP Sorgulama** çalıştırın, **Loglar** ekranında el sıkışma veya DNS hatalarını denetleyin.
+2. **Harici eklenti veya Tor bağlantısı kesiliyor:** **Ayarlar → Protokol Eklentileri** ekranında eklentinin güncel sürümde olduğundan emin olun (`v1.1.1+` kalıcı guard dizini, keepalive ve otomatik watchdog içerir).
+3. **V4War arka planda kapanıyor:** Pil optimizasyonunu **Kısıtlanmamış** yapın ve **Bildirim** iznini açık tutun.
+4. **Shizuku Hotspot yeniden başlatma sonrası duruyor:** **Yerel ADB Otomatik Kurtarma** için Kablosuz Hata Ayıklama veya `adb tcpip 5555` kullanın.
+5. **DNS sızıntısı devam ediyor:** **DNS Sızıntı ve Fake-IP Testi** çalıştırın, Android **Özel DNS** ayarını kapatıp **Fake-IP** + **Strict Route** seçeneklerini etkinleştirin.

@@ -1,40 +1,42 @@
 ---
-title: Backup, Upstream Sync & Troubleshooting
-description: Cross-platform .thrbackup & WebDAV sync, credential sanitization, daily upstream sync, and Android troubleshooting fixes.
+title: AdBlock, Backups, Logs & Troubleshooting
+description: AdBlock & DNS Guard (103 filter lists), encrypted .v4wbackup & WebDAV sync, multi-core logs, and Android troubleshooting checklist.
 order: 12
 group: advanced
 ---
 
-# Backup, Upstream Sync & Troubleshooting
+# AdBlock, Backups, Logs & Troubleshooting
+
+## AdBlock & DNS Guard
+
+Open **AdBlock** from the navigation drawer to enable system-wide DNS and domain filtering directly inside V4War:
+
+- **103 Filter Lists (414,000+ Rules)** — Ships ready-to-use catalogs including **AdGuard Base / Mobile Ads**, **EasyList**, and **Hagezi** lists with search, category filters, and automatic/manual **Update Now** sync.
+- **Overview & Telemetry** — Track total blocked requests, DNS query volume, active rule counts, whitelisted domains, and **24H / 7D / 30D DNS Activity** charts, plus per-app bypass lists.
+
+![V4War AdBlock Overview](../../public/screenshots/adblock-overview.webp)
+
+![V4War AdBlock Filter Lists](../../public/screenshots/adblock-filters.webp)
 
 ## Cross-platform backups & WebDAV
 
-Open **Tools → Backup** (or **Drawer → Tools → Backup**) to export or restore `.thrbackup` archives:
+Open **Tools → Backup** to export or restore encrypted `.v4wbackup` or legacy `.thrbackup` archives:
 
-- **WebDAV Sync** — Shares the same backup list schema with [theyusa/Throne](https://github.com/theyusa/Throne) desktop, displaying device name, platform, app version, and contents across your devices.
+- **Password Encryption & Selective Parts** — Independently choose Proxies/Groups, Routing Profiles, Settings, and WebDAV sync with [theyusa/Throne](https://github.com/theyusa/Throne) desktop.
 - **Automatic Credential Sanitization** — `HotspotBackupSanitizer` automatically strips sensitive Hotspot/Proxy authentication credentials and tokens from portable backups.
 
-## Daily automated upstream sync
+![V4War Backup and WebDAV](../../public/screenshots/backup-webdav.webp)
 
-V4War stays continuously aligned with [throneproj/ThroneForAndroid](https://github.com/throneproj/ThroneForAndroid) via `.github/workflows/sync-upstream.yml`:
+## Multi-core logs & troubleshooting
 
-- Runs daily at **03:00 UTC** (plus manual dispatch).
-- Rebases V4War commits cleanly onto `upstream/main` and runs `:app:testOssDebugUnitTest` before publishing.
+Open **Logs** from the navigation drawer to inspect **All**, **sing-box**, **Xray**, or **App** logs live, filter by severity (`Debug`, `Info`, `Warning`, `Error`) or regex, inspect DNS queries, and export sanitized crash bundles.
 
-## Troubleshooting checklist
+![V4War Multi-Core Log Viewer](../../public/screenshots/logs-viewer.webp)
 
-### VPN fails to start or has no traffic
-1. Open **Tools → Network → Local Ping** and **IP Lookup** to verify whether the core socket connects.
-2. Check **Logs** inside the drawer for TLS handshake, Reality public key, or clock-skew errors.
-3. Verify **Settings → DNS** — ensure Remote DNS is reachable through the proxy (avoid unreachable UDP resolvers if your server blocks UDP).
+### Quick troubleshooting checklist
 
-### V4War stops in the background
-- Disable battery optimization (**Unrestricted**), lock the app in Recents, and allow **Notifications**.
-
-### Shizuku Hotspot mode stops after screen lock or reboot
-- Enable Wireless Debugging or `adb tcpip 5555` so V4War's **Local ADB Auto-Recovery** can re-authorize Shizuku automatically.
-- Check **Hotspot & Proxy Share → Logs** to inspect `hev-socks5-tunnel` and `UserService` output.
-
-### DNS leaks or ISP blocks still occur
-- Run **Tools → Network → DNS Leak & Fake-IP Check**.
-- Disable Android System **Private DNS** (or align it) and enable **Fake-IP** + **Strict Route** under **Settings → TUN / VPN**.
+1. **VPN fails to start or has no traffic:** Run **Tools → Network → Local Ping** and **IP Lookup**, inspect **Logs**, and verify **Settings → DNS** Remote DNS reachability.
+2. **External plugin fails or Tor stalls:** Open **Settings → Protocol Plugins** and confirm the plugin shows `Installed` (update to the latest release for persistent guard directories, keepalives, and watchdog recovery).
+3. **V4War stops in the background:** Set Battery Optimization to **Unrestricted**, lock the app in Recents, and allow **Notifications**.
+4. **Shizuku Hotspot stops after reboot:** Enable Wireless Debugging or `adb tcpip 5555` for automatic **Local ADB Recovery**.
+5. **DNS leaks occur:** Run **Tools → Network → DNS Leak & Fake-IP Check**, disable system **Private DNS** (or align it), and enable **Fake-IP** + **Strict Route**.

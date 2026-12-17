@@ -107,7 +107,7 @@ function getPillarIcon(id: string) {
           >
             <div class="gallery-shot-wrap">
               <img
-                :src="`${baseUrl}${item.file}?v=2.1.5b`"
+                :src="`${baseUrl}${item.file}?v=3.0.0`"
                 :alt="item.title[locale]"
                 loading="lazy"
                 width="460"

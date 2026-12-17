@@ -3,14 +3,20 @@ import { computed, ref } from 'vue'
 import {
   Activity,
   BarChart3,
+  Gauge,
   Globe2,
+  MapPin,
   Network,
   Radar,
+  Route,
+  ScanSearch,
   Search,
   Server,
   ShieldAlert,
+  ShieldCheck,
   Signal,
   Terminal,
+  Timer,
   Wifi,
 } from 'lucide-vue-next'
 import type { Locale } from '../data/content'
@@ -36,6 +42,12 @@ const iconMap: Record<string, unknown> = {
   interfaces: Network,
   traffic: BarChart3,
   cellular: Signal,
+  traceroute: Route,
+  iperf3: Gauge,
+  'dns-benchmark': Timer,
+  'sni-scanner': ShieldCheck,
+  'port-scanner': ScanSearch,
+  'gps-locator': MapPin,
 }
 </script>
 

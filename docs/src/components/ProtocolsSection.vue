@@ -14,7 +14,7 @@ const activeCategory = ref<CategoryFilter>('all')
 const query = ref('')
 
 const categories: { id: CategoryFilter; labelEn: string; labelTr: string }[] = [
-  { id: 'all', labelEn: 'All (28)', labelTr: 'Tümü (28)' },
+  { id: 'all', labelEn: `All (${PROTOCOLS.length})`, labelTr: `Tümü (${PROTOCOLS.length})` },
   { id: 'proxy', labelEn: 'Proxy & TLS', labelTr: 'Proxy ve TLS' },
   { id: 'quic', labelEn: 'QUIC / UDP', labelTr: 'QUIC / UDP' },
   { id: 'tunnel', labelEn: 'VPN Tunnels', labelTr: 'VPN Tünelleri' },

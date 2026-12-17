@@ -1,28 +1,46 @@
 ---
-title: Protocols & Subscriptions
-description: Complete reference of V4War's 28+ supported proxy, QUIC, tunnel, DNS tunnel, and smart outbound protocols.
+title: Protocols & External Plugins
+description: Complete reference of V4WarCore native protocols, 7 modular external protocol plugins, Auto Selector, Proxy Chain, and import formats.
 order: 11
 group: routing-protocols
 ---
 
-# Protocols & Subscriptions
+# Protocols & External Plugins
 
-V4War unifies **Sing-box** and **Xray** in a single client, supporting 28+ proxy, tunnel, QUIC, and DNS transport protocols. You can also search and filter all protocols live in the **[Protocols & Lab](/explore)** view.
+V4War unifies **Sing-box** and **Xray-core** inside `V4WarCore`, paired with 7 modular **[External Protocol Plugins](https://github.com/theyusa/v4war-plugins)** so the main app stays lean and 100% F-Droid compliant. You can filter all 31+ protocols in the **[Protocols & Lab](/explore)** view.
 
-## Supported protocol matrix
+![V4War Profiles List](../../public/screenshots/profiles-list.webp)
+
+![V4War Protocol Plugins Hub](../../public/screenshots/protocol-plugins.webp)
+
+## Native core protocol matrix (built-in)
 
 | Category | Protocols & Transports |
 |---|---|
-| **Proxy & TLS** | `VLESS` (Reality / TLS), `Xray VLESS` (XHTTP / mKCP / XDRIVE), `VMess`, `Trojan`, `Shadowsocks`, `SOCKS5`, `HTTP(S)`, `ShadowTLS v3`, `AnyTLS`, `NaïveProxy`, `TrustTunnel`, `Snell` |
-| **QUIC / UDP** | `Hysteria 1/2`, `TUIC v5`, `Juicity`, `Mieru` |
-| **VPN Tunnels** | `WireGuard` (incl. WARP), `AmneziaWG` (obfuscated), `MASQUE` (HTTP/3), `SSH`, `OpenVPN`, `OpenConnect` |
-| **DNS Tunnels** | `DNSTT / VayDNS`, `MasterDNS / StormDNS`, `XDNS` |
-| **Smart Outbounds** | `Direct`, `Chain` (Multi-Hop), `Auto Selector` (Multi-Group & Priority Tiers), `Custom Outbound` (JSON) |
+| **Proxy & TLS** | `VLESS` (Reality / TLS), `Xray VLESS` (`XHTTP` / `mKCP` / `FinalMask`), `VMess`, `Trojan`, `Shadowsocks`, `SOCKS4/5`, `HTTP(S)`, `ShadowTLS v3`, `AnyTLS`, `Snell v4/v6`, `TrustTunnel` |
+| **QUIC / UDP** | `Hysteria 1/2`, `TUIC v5` |
+| **VPN Tunnels** | `WireGuard` (incl. WARP), `AmneziaWG`, `MASQUE` (incl. Cloudflare WARP MASQUE over H3/H2), `Tailscale / Headscale`, `SSH`, `OpenVPN` (`.ovpn`), `OpenConnect` |
+| **Smart Outbounds** | `Direct`, `Chain` (Multi-Hop), `Auto Selector` (Multi-Group & Priority Tiers), `Custom Outbound` (`sing-box.json` schema validator) |
+
+## External protocol plugins (`theyusa/v4war-plugins`)
+
+Open **Settings → Protocol Plugins** to install, update, or configure any of the 7 real native multi-ABI (`arm64-v8a`, `armeabi-v7a`, `x86_64`) engines:
+
+| Plugin | Package ID | Schemes | Engine |
+|---|---|---|---|
+| **Tor** | `tr.theyusa.v4war.plugin.tor` | `tor://` | GuardianProject `Tor 0.4.9.18` (with Bridges / IPv6 / persistent guard cache & watchdog) |
+| **DNSTT** | `tr.theyusa.v4war.plugin.dnstt` | `dnst://`, `dnstt://` | `dnstt-client` (Go DoH / DoT / UDP DNS tunnel) |
+| **Juicity** | `tr.theyusa.v4war.plugin.juicity` | `juicity://` | `juicity/juicity v0.5.0` |
+| **Mieru** | `tr.theyusa.v4war.plugin.mieru` | `mieru://`, `mierus://` | `enfein/mieru/v3 v3.41.0` |
+| **NaiveProxy** | `tr.theyusa.v4war.plugin.naive` | `naive://`, `naive+https://`, `naive+quic://` | `klzgrad/naiveproxy v154` |
+| **MasterDNS** | `tr.theyusa.v4war.plugin.masterdns` | `masterdns://`, `stormdns://` | `MasterDnsVPN` |
+| **SlipNet** | `tr.theyusa.v4war.plugin.slipnet` | `slipnet://`, `slipnet-enc://`, `slipnet-bundle-enc://` | `slipstream-rust` |
+
+- **In-App SHA-256 Downloader & Permanent Signing Key (`oss`):** Tapping **Get Plugin** or **Update** verifies byte size, SHA-256 digest from `plugins-manifest.json`, and package ID before installing silently via Shizuku or Android's PackageInstaller. All APKs share a permanent signing key for seamless in-place upgrades (`fdroid` flavor opens GitHub Releases in browser).
+- **Auto Selector & Chain Rules:** **Auto Selector** skips missing plugins, excludes interactive `Tor` anonymity profiles, and skips local plugins when behind a group front proxy. **Proxy Chain** allows one local SOCKS5 plugin cleanly as the entry hop (`index 0`).
 
 ## Subscriptions & import formats
 
-- **Supported Formats** — Standard URI share links, **Sing-box JSON**, **v2rayN**, **Shadowsocks (SIP008)**, **Clash** outbound import, and **Happ** routing import.
-- **Custom Subscription SNI** — Override the TLS SNI used when fetching subscription updates on censored networks.
-- **Subscription Filters & Update Intervals** — Filter imported nodes by keyword/regex and configure per-group update intervals plus TLS/HTTP version settings.
-- **Profile Pinning & Multi-Profile QR** — Pin favorite nodes to the top of groups and export multiple profiles together as QR codes.
-- **Deep Links** — Supports `sn://` and `throne://` scheme links for quick one-tap imports.
+- **Import Group Picker** — Adding links, QR codes, or files asks cleanly whether to place configs into the Default group, Current group, or a new group.
+- **Supported Formats** — Standard URI share links, **Sing-box JSON**, **v2rayN**, **Shadowsocks (SIP008)**, **Clash** outbound import, **`.ovpn`** profiles, and **Happ** routing import.
+- **Custom Subscription SNI & Deep Links** — Override TLS SNI per subscription and import via `sn://` or `throne://` links.
