@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { BookOpen, Compass, Download, Globe, Home, Menu, Palette, X } from 'lucide-vue-next'
+import { BookOpen, Compass, Download, Globe, History, Home, Menu, Palette, Search, X } from 'lucide-vue-next'
+import { modeName } from '../data/content'
 import type { Locale } from '../data/content'
-import { SITE_COPY } from '../data/content'
+import { labels, languages, SITE_COPY } from '../data/content'
 import type { AppPageName } from '../utils/router'
 import { buildHref } from '../utils/router'
 import { MONOCHROME_THEMES, SURFACE_MODES, type MonochromeMode, type SurfaceMode } from '../utils/theme'
@@ -16,7 +17,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  'toggle-locale': []
+  search: []
+  'set-locale': [locale: Locale]
   'cycle-surface': []
   navigate: [routePath: string]
 }>()
@@ -27,11 +29,11 @@ const logoUrl = `${import.meta.env.BASE_URL}logo.png`
 const activeSurfaceLabel = computed(() => {
   if (props.monochromeMode !== 'none') {
     const foundMono = MONOCHROME_THEMES.find((m) => m.id === props.monochromeMode)
-    if (foundMono) return props.locale === 'tr' ? foundMono.labelTr : foundMono.labelEn
+    if (foundMono) return modeName(props.locale, foundMono)
   }
   const found = SURFACE_MODES.find((m) => m.id === props.surfaceMode)
   if (!found) return props.surfaceMode
-  return props.locale === 'tr' ? found.labelTr : found.labelEn
+  return modeName(props.locale, found)
 })
 
 function go(routePath: string) {
@@ -94,20 +96,29 @@ function go(routePath: string) {
         >
           {{ SITE_COPY.nav.explore[locale] }}
         </a>
+        <a
+          :href="buildHref('/changelog')"
+          class="nav-link"
+          :class="{ active: currentPage === 'changelog' }"
+          data-testid="nav-link-changelog"
+          @click.prevent="go('/changelog')"
+        >
+          {{ labels.history[locale] }}
+        </a>
       </div>
 
       <div class="nav-actions">
-        <button
-          type="button"
-          class="icon-pill"
-          :aria-label="locale === 'tr' ? 'Switch to English' : 'Türkçeye geç'"
-          data-testid="locale-toggle"
-          @click="emit('toggle-locale')"
-        >
+        <button type="button" class="icon-pill find" :aria-label="labels.search[locale]" @click="emit('search')">
+          <Search :size="16" />
+        </button>
+        <label class="icon-pill language">
           <Globe :size="15" />
           <span>{{ locale.toUpperCase() }}</span>
-        </button>
-
+          <select data-testid="locale-toggle" :value="locale" :aria-label="languages[locale]"
+            @change="emit('set-locale', ($event.target as HTMLSelectElement).value as Locale)">
+            <option v-for="(name, code) in languages" :key="code" :value="code" :lang="code">{{ name }}</option>
+          </select>
+        </label>
         <button
           type="button"
           class="icon-pill hide-xs"
@@ -182,6 +193,15 @@ function go(routePath: string) {
         >
           <span class="mobile-tile-icon"><Compass :size="17" /></span>
           <span class="mobile-tile-label">{{ SITE_COPY.nav.explore[locale] }}</span>
+        </a>
+        <a
+          :href="buildHref('/changelog')"
+          class="mobile-tile"
+          :class="{ active: currentPage === 'changelog' }"
+          @click.prevent="go('/changelog')"
+        >
+          <span class="mobile-tile-icon"><History :size="17" /></span>
+          <span class="mobile-tile-label">{{ labels.history[locale] }}</span>
         </a>
       </div>
 
@@ -440,13 +460,13 @@ function go(routePath: string) {
   font-size: 13px;
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1200px) {
   .hide-sm {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .nav-links {
     display: none;
   }
@@ -468,5 +488,16 @@ function go(routePath: string) {
   .hide-xs {
     display: none;
   }
+}
+.language { position: relative }
+.language select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer }
+.language:focus-within { outline: 2px solid var(--seed-accent) }
+@media (max-width: 1250px) {
+  .hide-sm { display: none }
+}
+@media (max-width: 420px) {
+  .nav-version { display: none }
+  .nav-actions { gap: 4px }
+  .icon-pill { padding: 8px }
 }
 </style>

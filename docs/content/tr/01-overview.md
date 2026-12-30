@@ -13,6 +13,10 @@ Günlük otomatik upstream senkronizasyonunun üzerine; sansüre dayanıklı çe
 
 ![V4War Kompakt Bento Ana Ekran](../../public/screenshots/home-screen.webp)
 
+## V4War 3.1.2
+
+Ayarlar içinde arama yapabilirsiniz. Profil kartları protokol, çekirdek ve güvenlik türünü ayrı gösterir. Grup kartlarından protokolleri ve etkin yerel tercihleri kontrol edebilirsiniz.
+
 ## V4War'ın sunduğu başlıca farklar
 
 - **Kompakt Bento Ana Ekran ve IP Gizleme** — Canlı hız, CPU/RAM/Bağlantı grafikleri, aktif profile özel trafik halkası, tek dokunuşlu STUN/DNS/Erişim hızlı testleri ve Ağ kartındaki **göz ikonu** ile çıkış/yerel IP gizleme.
@@ -39,3 +43,11 @@ Günlük otomatik upstream senkronizasyonunun üzerine; sansüre dayanıklı çe
 1. Doğru `oss` veya `fdroid` APK paketini seçmek ve doğrulamak için **[Kurulum ve Güncelleme](/docs/installation)** sayfasına geçin.
 2. İlk sunucunuzu veya aboneliğinizi ekleyip bağlanmak için **[Hızlı Başlangıç](/docs/quick-start)** rehberini izleyin.
 3. **[Hotspot ve Proxy Paylaşım](/docs/hotspot-share)** ve **[16'sı 1 Arada Ağ Araç Kutusu](/docs/network-toolbox)** sayfalarını inceleyin.
+
+## İlgili rehberler
+
+- [Kurulum ve Güncelleme](/docs/installation)
+- [Hızlı Başlangıç](/docs/quick-start)
+- [Yerel abonelik ayarları](/docs/subscription-overrides)
+- [Bölgesel kurallar ve canlı eşleşmeler](/docs/regional-rules)
+- [WARP uç noktaları ve dışa aktarma](/docs/warp-endpoints)

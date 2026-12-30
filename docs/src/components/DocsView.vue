@@ -11,7 +11,7 @@ import {
   Search,
   X,
 } from 'lucide-vue-next'
-import type { Locale } from '../data/content'
+import { labels, type Locale } from '../data/content'
 import {
   DOC_GROUPS,
   getDocBySlug,
@@ -65,7 +65,7 @@ function openDoc(slug: string) {
 }
 
 function jumpToHeading(id: string) {
-  activeHeadingId.value = id
+  emit('navigate', '/docs/' + activeDoc.value.slug + '#' + id)
   const el = document.getElementById(id)
   if (el) {
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -92,12 +92,14 @@ function handleArticleClick(e: MouseEvent) {
 }
 
 watch(
-  () => [activeDoc.value.slug, props.hash],
+  () => [activeDoc.value.slug, props.hash, props.locale],
   async () => {
+    searchQuery.value = ''
     mobileSidebarOpen.value = false
     await nextTick()
     if (props.hash && props.hash.startsWith('#')) {
-      const id = props.hash.slice(1)
+      let id = props.hash.slice(1)
+      try { id = decodeURIComponent(id) } catch { /* malformed URL fragment */ }
       const target = document.getElementById(id)
       if (target) {
         activeHeadingId.value = id
@@ -126,7 +128,7 @@ watch(
       >
         <Menu v-if="!mobileSidebarOpen" :size="16" />
         <X v-else :size="16" />
-        <span>{{ locale === 'tr' ? 'Doküman Menüsü' : 'Docs Menu' }}</span>
+        <span>{{ ({ en: 'Docs Menu', tr: 'Doküman Menüsü', ru: 'Меню', zh: '文档菜单', fa: 'منوی راهنما' })[locale] }}</span>
       </button>
       <div class="docs-mobile-crumb mono">
         <span>{{ String(activeDoc.order).padStart(2, '0') }}</span>
@@ -141,13 +143,13 @@ watch(
         class="docs-sidebar"
         :class="{ open: mobileSidebarOpen }"
         data-testid="docs-sidebar"
-        :aria-label="locale === 'tr' ? 'Dokümantasyon gezintisi' : 'Documentation navigation'"
+        :aria-label="({ en: 'Documentation navigation', tr: 'Dokümantasyon gezintisi', ru: 'Разделы', zh: '文档导航', fa: 'فهرست راهنما' })[locale]"
       >
         <div class="docs-sidebar-inner">
           <div class="docs-sidebar-head">
             <div class="docs-sidebar-title">
               <BookOpen :size="16" class="accent-icon" />
-              <span>{{ locale === 'tr' ? 'V4War Rehberleri' : 'V4War Guides' }}</span>
+              <span>{{ ({ en: 'V4War Guides', tr: 'V4War Rehberleri', ru: 'Гиды V4War', zh: 'V4War 指南', fa: 'راهنمای V4War' })[locale] }}</span>
             </div>
             <span class="mono docs-count">{{ allPages.length }}</span>
           </div>
@@ -159,11 +161,14 @@ watch(
               type="search"
               data-testid="docs-search-input"
               class="docs-search-input"
-              :placeholder="locale === 'tr' ? 'Dokümanlarda ara...' : 'Search docs...'"
-              :aria-label="locale === 'tr' ? 'Dokümanlarda ara' : 'Search docs'"
+              :placeholder="({ en: 'Search docs...', tr: 'Dokümanlarda ara...', ru: 'Поиск по статьям…', zh: '搜索文档…', fa: 'جستجو در راهنما…' })[locale]"
+              :aria-label="({ en: 'Search docs', tr: 'Dokümanlarda ara', ru: 'Поиск', zh: '搜索文档', fa: 'جستجوی راهنما' })[locale]"
             />
           </div>
 
+          <a class="docs-nav-link changes" :href="buildHref('/changelog')" @click.prevent="emit('navigate','/changelog')">
+            {{ labels.history[locale] }} <ArrowRight :size="14" />
+          </a>
           <nav class="docs-nav-groups">
             <div v-for="group in groupedSidebar" :key="group.id" class="docs-group">
               <div class="docs-group-label">{{ group.label }}</div>
@@ -184,7 +189,7 @@ watch(
             </div>
 
             <div v-if="groupedSidebar.length === 0" class="docs-empty-search">
-              {{ locale === 'tr' ? 'Sonuç bulunamadı.' : 'No matching guide found.' }}
+              {{ ({ en: 'No matching guide found.', tr: 'Sonuç bulunamadı.', ru: 'Ничего не найдено', zh: '未找到指南', fa: 'نتیجه‌ای پیدا نشد' })[locale] }}
             </div>
           </nav>
         </div>
@@ -193,7 +198,7 @@ watch(
       <!-- Center Markdown Article -->
       <div class="docs-main" data-testid="docs-article">
         <div class="docs-breadcrumb mono">
-          <span>{{ locale === 'tr' ? 'Dokümanlar' : 'Docs' }}</span>
+          <span>{{ ({ en: 'Docs', tr: 'Dokümanlar', ru: 'Гиды', zh: '文档', fa: 'راهنما' })[locale] }}</span>
           <ChevronRight :size="13" />
           <span>{{ activeGroupLabel }}</span>
           <ChevronRight :size="13" />
@@ -202,7 +207,7 @@ watch(
 
         <header class="docs-article-header">
           <div class="docs-step-pill mono">
-            {{ locale === 'tr' ? 'ADIM' : 'STEP' }} {{ String(activeDoc.order).padStart(2, '0') }} /
+            {{ ({ en: 'STEP', tr: 'ADIM', ru: 'ШАГ', zh: '步骤', fa: 'گام' })[locale] }} {{ String(activeDoc.order).padStart(2, '0') }} /
             {{ String(allPages.length).padStart(2, '0') }}
           </div>
           <h1 class="docs-title">{{ activeDoc.title }}</h1>
@@ -225,13 +230,13 @@ watch(
             rel="noopener noreferrer"
             class="docs-edit-link"
           >
-            <span>{{ locale === 'tr' ? 'GitHub üzerinde düzenle' : 'Edit this page on GitHub' }}</span>
+            <span>{{ ({ en: 'Edit this page on GitHub', tr: 'GitHub üzerinde düzenle', ru: 'Изменить на GitHub', zh: '在 GitHub 上编辑', fa: 'ویرایش در GitHub' })[locale] }}</span>
             <ExternalLink :size="13" />
           </a>
         </div>
 
         <!-- Prev / Next Step Cards -->
-        <nav class="docs-pager" :aria-label="locale === 'tr' ? 'Sayfa geçişi' : 'Page navigation'">
+        <nav class="docs-pager" :aria-label="({ en: 'Page navigation', tr: 'Sayfa geçişi', ru: 'Страницы', zh: '翻页', fa: 'صفحه‌ها' })[locale]">
           <a
             v-if="prevNext.prev"
             :href="buildHref(`/docs/${prevNext.prev.slug}`)"
@@ -241,7 +246,7 @@ watch(
           >
             <span class="pager-dir mono">
               <ArrowLeft :size="13" />
-              {{ locale === 'tr' ? 'Önceki Adım' : 'Previous' }}
+              {{ ({ en: 'Previous', tr: 'Önceki Adım', ru: 'Назад', zh: '上一篇', fa: 'قبلی' })[locale] }}
             </span>
             <span class="pager-title">{{ prevNext.prev.title }}</span>
           </a>
@@ -255,7 +260,7 @@ watch(
             @click.prevent="openDoc(prevNext.next.slug)"
           >
             <span class="pager-dir mono">
-              {{ locale === 'tr' ? 'Sonraki Adım' : 'Next' }}
+              {{ ({ en: 'Next', tr: 'Sonraki Adım', ru: 'Далее', zh: '下一篇', fa: 'بعدی' })[locale] }}
               <ArrowRight :size="13" />
             </span>
             <span class="pager-title">{{ prevNext.next.title }}</span>
@@ -267,12 +272,12 @@ watch(
       <aside
         class="docs-toc"
         data-testid="docs-toc"
-        :aria-label="locale === 'tr' ? 'Bu sayfada' : 'On this page'"
+        :aria-label="({ en: 'On this page', tr: 'Bu sayfada', ru: 'На этой странице', zh: '本页目录', fa: 'در این صفحه' })[locale]"
       >
         <div class="docs-toc-inner">
           <div class="docs-toc-head">
             <ListTree :size="14" class="accent-icon" />
-            <span>{{ locale === 'tr' ? 'Bu Sayfada' : 'On This Page' }}</span>
+            <span>{{ ({ en: 'On This Page', tr: 'Bu Sayfada', ru: 'На этой странице', zh: '本页目录', fa: 'در این صفحه' })[locale] }}</span>
           </div>
           <ul class="docs-toc-list">
             <li
@@ -381,7 +386,7 @@ watch(
 
 .docs-search-icon {
   position: absolute;
-  left: 11px;
+  inset-inline-start: 11px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);
@@ -390,7 +395,7 @@ watch(
 
 .docs-search-input {
   width: 100%;
-  padding: 9px 12px 9px 32px;
+  padding: 9px 12px; padding-inline-start: 32px;
   border-radius: 12px;
   border: 1px solid var(--border-muted);
   background: var(--bg-nested);
@@ -628,7 +633,7 @@ watch(
 .doc-prose :deep(blockquote) {
   margin: 16px 0;
   padding: 12px 16px;
-  border-left: 3px solid var(--seed-accent);
+  border-inline-start: 3px solid var(--seed-accent);
   background: var(--bg-nested);
   border-radius: 0 14px 14px 0;
   color: var(--text-primary);
@@ -652,7 +657,7 @@ watch(
 }
 
 .doc-prose :deep(th) {
-  text-align: left;
+  text-align: start;
   padding: 10px 14px;
   background: var(--bg-nested);
   color: var(--text-primary);
@@ -747,7 +752,7 @@ watch(
 
 .docs-pager-card.next {
   align-items: flex-end;
-  text-align: right;
+  text-align: end;
 }
 
 .pager-dir {
@@ -799,7 +804,7 @@ watch(
 }
 
 .docs-toc-list li.level-3 {
-  padding-left: 12px;
+  padding-inline-start: 12px;
 }
 
 .docs-toc-link {
@@ -809,14 +814,14 @@ watch(
   font-size: 0.78rem;
   line-height: 1.35;
   color: var(--text-muted);
-  border-left: 2px solid transparent;
+  border-inline-start: 2px solid transparent;
   transition: color 140ms ease, border-color 140ms ease;
 }
 
 .docs-toc-link:hover,
 .docs-toc-link.active {
   color: var(--seed-accent);
-  border-left-color: var(--seed-accent);
+  border-inline-start-color: var(--seed-accent);
 }
 
 @media (max-width: 1120px) {
@@ -888,5 +893,21 @@ watch(
   .docs-pager {
     grid-template-columns: 1fr;
   }
+}
+.changes { background: var(--bg-nested); justify-content: space-between; margin-bottom: 14px }
+.docs-main { overflow-wrap: anywhere }
+.docs-article-header { padding: clamp(16px, 3vw, 32px); border-radius: 22px; background: linear-gradient(120deg, var(--bg-nested), var(--bg-surface)); border: 1px solid var(--border-subtle) }
+.docs-title { text-wrap: balance }
+.doc-prose :deep(:is(h2,h3)) { scroll-margin-top: 145px }
+.docs-sidebar-inner { min-width: 0 }
+.docs-nav-link { white-space: normal }
+.docs-file-tag { direction: ltr; overflow-wrap: anywhere }
+.docs-group-list, .docs-toc-list { padding: 0; margin: 0 }
+.doc-prose :deep(.doc-anchor) { margin-inline-end: .35em; text-decoration: none; opacity: .7 }
+.doc-prose :deep(ul), .doc-prose :deep(ol) { margin-inline: 0; padding-inline-start: 1.5em }
+@media (max-width: 600px) {
+  .docs-layout { padding-inline: 10px }
+  .docs-main { padding-inline: 14px }
+  .docs-meta-bar { flex-wrap: wrap }
 }
 </style>

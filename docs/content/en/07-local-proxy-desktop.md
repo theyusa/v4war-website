@@ -9,6 +9,10 @@ group: hotspot
 
 Even on devices without Root or Shizuku, V4War's **Local Proxy** tab lets any device on your Wi-Fi or Hotspot route traffic through your phone's active tunnel.
 
+## LAN · V4War 3.1.2
+
+If the desktop stops connecting after a network change, copy the new Wi-Fi address and check the port and credentials. Stop the listener when finished.
+
 ## LAN Proxy Inbound (HTTP / SOCKS5)
 
 ![V4War Hotspot & Proxy Share — Local Proxy tab](../../public/screenshots/hotspot-local-proxy.webp)

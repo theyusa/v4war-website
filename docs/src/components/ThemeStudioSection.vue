@@ -13,6 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-vue-next'
+import { modeName } from '../data/content'
 import type { Locale } from '../data/content'
 import { SITE_COPY } from '../data/content'
 import type { MonochromeMode, ResolvedThemeTokens, SeedPreset, SurfaceMode } from '../utils/theme'
@@ -50,7 +51,7 @@ const redChannel = ref(225)
 const greenChannel = ref(29)
 const blueChannel = ref(36)
 
-const appearanceShotUrl = `${import.meta.env.BASE_URL}screenshots/appearance-theme-studio.webp?v=2.1.5b`
+const appearanceShotUrl = `${import.meta.env.BASE_URL}screenshots/appearance-theme-studio.webp`
 
 function syncChannelsFromHex(hex: string) {
   const clean = hex.replace('#', '')
@@ -103,17 +104,17 @@ function applyCustomColor() {
 const activeBadgeLabel = computed(() => {
   if (props.monochromeMode !== 'none') {
     const foundMono = MONOCHROME_THEMES.find((m) => m.id === props.monochromeMode)
-    if (foundMono) return props.locale === 'tr' ? foundMono.labelTr : foundMono.labelEn
+    if (foundMono) return modeName(props.locale, foundMono)
   }
   const foundSurf = SURFACE_MODES.find((m) => m.id === props.surfaceMode)
   if (!foundSurf) return props.surfaceMode
-  return props.locale === 'tr' ? foundSurf.labelTr : foundSurf.labelEn
+  return modeName(props.locale, foundSurf)
 })
 
 const activeSeedDisplay = computed(() => {
   if (props.monochromeMode !== 'none') {
     const foundMono = MONOCHROME_THEMES.find((m) => m.id === props.monochromeMode)
-    if (foundMono) return props.locale === 'tr' ? foundMono.labelTr : foundMono.labelEn
+    if (foundMono) return modeName(props.locale, foundMono)
   }
   return props.locale === 'tr' ? props.activeSeed.nameTr : props.activeSeed.nameEn
 })
@@ -359,7 +360,7 @@ const liveFabStyle = computed(() => {
                     ></span>
                     <span class="thumb-dot" :style="{ backgroundColor: sampleAccent }"></span>
                   </div>
-                  <span class="mode-thumb-label">{{ locale === 'tr' ? mode.labelTr : mode.labelEn }}</span>
+                  <span class="mode-thumb-label">{{ modeName(locale, mode) }}</span>
                 </button>
               </div>
 
@@ -378,7 +379,7 @@ const liveFabStyle = computed(() => {
                     class="mono-dot"
                     :style="{ backgroundColor: mono.dotColor, borderColor: mono.dotBorder }"
                   ></span>
-                  <span>{{ locale === 'tr' ? mono.labelTr : mono.labelEn }}</span>
+                  <span>{{ modeName(locale, mono) }}</span>
                 </button>
               </div>
             </div>
@@ -539,7 +540,7 @@ const liveFabStyle = computed(() => {
               <div class="token-row m3-nested">
                 <span class="token-swatch" :style="{ backgroundColor: tokens.seedAccent }"></span>
                 <div class="token-meta">
-                  <strong>{{ locale === 'tr' ? 'Vurgu Rengi (Accent)' : 'Effective Accent Ink' }}</strong>
+                  <strong>{{ ({ en: 'Effective Accent Ink', tr: 'Vurgu Rengi (Accent)', ru: 'Акцентный цвет', zh: '强调色', fa: 'رنگ تأکیدی' })[locale] }}</strong>
                   <span class="mono">{{ tokens.seedAccent }}</span>
                 </div>
               </div>
@@ -563,7 +564,7 @@ const liveFabStyle = computed(() => {
       <div v-if="customDialogOpen" class="modal-scrim" @click.self="customDialogOpen = false">
         <div class="m3-card custom-dialog" role="dialog" aria-modal="true" aria-label="Custom Seed Color">
           <div class="dialog-head">
-            <strong>{{ locale === 'tr' ? 'Özel Tohum Rengi' : 'Custom Seed Color' }}</strong>
+            <strong>{{ ({ en: 'Custom Seed Color', tr: 'Özel Tohum Rengi', ru: 'Свой цвет', zh: '自定义主题色', fa: 'رنگ پایهٔ سفارشی' })[locale] }}</strong>
             <button type="button" class="chevron-circle" @click="customDialogOpen = false">
               <X :size="16" />
             </button>
@@ -607,7 +608,7 @@ const liveFabStyle = computed(() => {
 
           <div class="dialog-actions">
             <button type="button" class="m3-btn m3-btn-tonal" @click="customDialogOpen = false">
-              {{ locale === 'tr' ? 'İptal' : 'Cancel' }}
+              {{ ({ en: 'Cancel', tr: 'İptal', ru: 'Отмена', zh: '取消', fa: 'انصراف' })[locale] }}
             </button>
             <button
               type="button"
@@ -615,7 +616,7 @@ const liveFabStyle = computed(() => {
               data-testid="custom-color-apply"
               @click="applyCustomColor"
             >
-              {{ locale === 'tr' ? 'Uygula' : 'Apply' }}
+              {{ ({ en: 'Apply', tr: 'Uygula', ru: 'Применить', zh: '应用', fa: 'اعمال' })[locale] }}
             </button>
           </div>
         </div>

@@ -13,6 +13,10 @@ V4War, `V4WarCore` içinde **Sing-box** ve **Xray-core** motorlarını birleşti
 
 ![V4War Protokol Eklentileri Merkezi](../../public/screenshots/protocol-plugins.webp)
 
+## Xray & NaiveProxy · V4War 3.1.2
+
+Xray çıkışlarına hysteria, masque, wireguard, http ve loopback eklendi. Clash içindeki `type: naive` kayıtları NaiveProxy eklentisini kullanır. İçe aktarma sonrası çekirdek rozetini kontrol edin.
+
 ## Yerleşik çekirdek protokol matrisi
 
 | Kategori | Protokoller ve Aktarımlar |
@@ -44,3 +48,8 @@ V4War, `V4WarCore` içinde **Sing-box** ve **Xray-core** motorlarını birleşti
 - **Grup Seçerek İçe Aktarma (`ImportGroupPicker`)** — Bağlantı, QR kod veya dosya eklerken profilleri Varsayılan gruba, Mevcut gruba veya yeni bir gruba alabilirsiniz.
 - **Desteklenen Biçimler** — Standart paylaşım linkleri, **Sing-box JSON**, **v2rayN**, **Shadowsocks (SIP008)**, **Clash** çıkışları, **`.ovpn`** profilleri ve **Happ** yönlendirme kuralları.
 - **Özel Abonelik SNI ve Deep Link'ler** — Abonelik bazlı TLS SNI ezme ile `sn://` / `throne://` şemalarını destekler.
+
+## İlgili rehberler
+
+- [Yerel abonelik ayarları](/docs/subscription-overrides)
+- [WARP uç noktaları ve dışa aktarma](/docs/warp-endpoints)

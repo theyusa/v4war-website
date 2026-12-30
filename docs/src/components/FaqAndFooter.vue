@@ -70,9 +70,7 @@ function toggle(idx: number) {
           <strong>V4War for Android</strong>
           <p>
             {{
-              locale === 'tr'
-                ? 'GPL-3.0 Lisanslı Açık Kaynak Proje · Sing-box & Xray Çekirdekli'
-                : 'Open-Source under GNU GPL-3.0 · Empowered by Sing-box & Xray'
+              ({ en: 'Open-Source under GNU GPL-3.0 · Empowered by Sing-box & Xray', tr: 'GPL-3.0 Lisanslı Açık Kaynak Proje · Sing-box & Xray Çekirdekli', ru: 'Открытый код · GPL-3.0 · sing-box и Xray', zh: '开源 · GPL-3.0 · sing-box 与 Xray', fa: 'متن‌باز · GPL-3.0 · sing-box و Xray' })[locale]
             }}
           </p>
         </div>

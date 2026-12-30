@@ -9,6 +9,10 @@ group: android
 
 Android üreticileri pil ve bildirim izinleri doğru verilmediğinde arka plan VPN servislerini sonlandırabilir.
 
+## WakeLock · V4War 3.1.2
+
+Ekran kilitlenince bağlantı kopuyorsa **Ayarlar → Genel → Pil → CPU’yu uyanık tut** seçeneğini deneyin. Pil tüketimini artırabildiği için fayda sağlamıyorsa kapatın.
+
 ## Gerekli ve önerilen izinler
 
 1. **VPN İzni** — VPN (TUN) modunu ilk başlattığınızda Android tarafından istenir; sistem trafiğini Sing-box/Xray tüneline almak için zorunludur.

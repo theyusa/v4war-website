@@ -220,3 +220,10 @@ button {
     padding: 0 16px;
   }
 }
+
+:lang(fa) { letter-spacing: normal }
+html[dir=rtl] { font-family: Tahoma, 'Segoe UI', sans-serif }
+[dir=rtl] :is(h1,h2,h3,.hero-title,.docs-title) { letter-spacing: normal; line-height: 1.55 }
+[dir=rtl] :is(.lucide-arrow-right,.lucide-arrow-left,.lucide-chevron-right) { transform: scaleX(-1) }
+[dir=rtl] :is(pre,code,.nav-version,.apk-abi,.source-code,.docs-file-tag) { direction: ltr; unicode-bidi: isolate }
+[dir=rtl] :is(.doc-prose,.docs-lead,.docs-nav-link) { line-height: 1.95 }

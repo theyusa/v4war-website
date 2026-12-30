@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watchEffect } from 'vue'
-import type { Locale } from './data/content'
+import { defineAsyncComponent, computed, onMounted, onUnmounted, ref, watchEffect } from 'vue'
+import { labels, languages, type Locale } from './data/content'
 import type { MonochromeMode, SeedPreset, SurfaceMode } from './utils/theme'
 import {
   applyThemeToDocument,
@@ -14,6 +14,9 @@ import { FALLBACK_RELEASE, fetchLatestRelease } from './utils/releases'
 import type { ReleaseInfo } from './utils/releases'
 import { buildHref, parseAppLocation } from './utils/router'
 import type { ParsedRoute } from './utils/router'
+import { getDocBySlug } from './utils/docs'
+import GuideSearch from './components/GuideSearch.vue'
+const search = ref<InstanceType<typeof GuideSearch>>()
 import NavBar from './components/NavBar.vue'
 import HomeView from './components/HomeView.vue'
 import DocsView from './components/DocsView.vue'
@@ -22,15 +25,18 @@ import ExploreView from './components/ExploreView.vue'
 import SecurityAndDownloadSection from './components/SecurityAndDownloadSection.vue'
 import FaqAndFooter from './components/FaqAndFooter.vue'
 
+const ChangelogView = defineAsyncComponent(() => import('./components/ChangelogView.vue'))
+
 function detectInitialLocale(): Locale {
   if (typeof window === 'undefined') return 'en'
   try {
     const saved = window.localStorage.getItem('v4war-locale')
-    if (saved === 'tr' || saved === 'en') return saved
+    if (saved && Object.hasOwn(languages, saved)) return saved as Locale
   } catch {
     // ignore storage errors
   }
-  return navigator.language?.toLowerCase().startsWith('tr') ? 'tr' : 'en'
+  const code = navigator.language.split('-')[0].toLowerCase()
+  return Object.hasOwn(languages, code) ? code as Locale : 'en'
 }
 
 function detectInitialSurface(): SurfaceMode {
@@ -103,12 +109,18 @@ const recommendedDownloadUrl = computed(
 watchEffect(() => {
   applyThemeToDocument(surfaceMode.value, activeSeed.value, monochromeMode.value)
   if (typeof document !== 'undefined') {
-    document.documentElement.lang = locale.value
+    document.documentElement.lang = locale.value === 'zh' ? 'zh-CN' : locale.value
+    document.documentElement.dir = locale.value === 'fa' ? 'rtl' : 'ltr'
+    document.title = route.value.page === 'docs'
+      ? getDocBySlug(locale.value, route.value.docSlug).title + ' · V4War'
+      : route.value.page === 'changelog' ? labels.history[locale.value] + ' · V4War'
+      : 'V4War · Android VPN & Proxy'
   }
 })
 
-function toggleLocale() {
-  locale.value = locale.value === 'en' ? 'tr' : 'en'
+function setLocale(value: Locale) {
+  locale.value = value
+  if (route.value.hash) navigate(route.value.canonicalPath)
   try {
     window.localStorage.setItem('v4war-locale', locale.value)
   } catch {
@@ -201,19 +213,22 @@ onUnmounted(() => {
 
 <template>
   <div class="app-shell">
+    <GuideSearch ref="search" :locale="locale" @navigate="navigate" />
     <NavBar
+      @search="search?.open()"
       :locale="locale"
       :version-tag="release.tagName"
       :surface-mode="surfaceMode"
       :monochrome-mode="monochromeMode"
       :current-page="route.page"
-      @toggle-locale="toggleLocale"
+      @set-locale="setLocale"
       @cycle-surface="cycleSurface"
       @navigate="navigate"
     />
 
     <main>
       <HomeView
+        @search="search?.open()"
         v-if="route.page === 'home'"
         :locale="locale"
         :version-tag="release.tagName"
@@ -225,6 +240,8 @@ onUnmounted(() => {
         @update:seed="setSeed"
         @navigate="navigate"
       />
+
+      <ChangelogView v-else-if="route.page === 'changelog'" :locale="locale" :version-tag="release.tagName" @navigate="navigate" />
 
       <DocsView
         v-else-if="route.page === 'docs'"

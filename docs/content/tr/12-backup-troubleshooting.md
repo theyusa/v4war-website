@@ -7,6 +7,10 @@ group: advanced
 
 # AdBlock, Yedekleme, Günlükler ve Sorun Giderme
 
+## PCAP · V4War 3.1.2
+
+Çekirdek ayarlarında PCAP kaydını açın, sorunu bir kez tekrarlayıp kaydı durdurun. Dosya hassas veri içerebilir. Hatanın saatini profilin geçmiş ve kalite bilgileriyle karşılaştırın.
+
 ## AdBlock ve DNS Koruması
 
 Yan çekmeceden **AdBlock** bölümünü açarak V4War içinde sistem geneli DNS ve alan adı filtrelemeyi etkinleştirin:

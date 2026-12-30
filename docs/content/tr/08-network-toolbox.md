@@ -13,6 +13,10 @@ Yan çekmeceden **Araçlar → Ağ ve Araçlar** bölümünü açarak **Paylaş�
 
 ![V4War Araçlar — Benchmark, Tarayıcılar, Sorgu ve Sistem](../../public/screenshots/tools-network-more.webp)
 
+## WARP · V4War 3.1.2
+
+Desteklenen profilin düzenleyicisinden uç nokta seçiciyi açın. Sonuçları aynı ağda karşılaştırın ve sunucu değiştirmeden önce profilin kalite geçmişini inceleyin.
+
 ## Paylaşım ve İzleme
 
 | Araç | Neyi İnceler | Öne Çıkanlar |
@@ -50,3 +54,7 @@ Yan çekmeceden **Araçlar → Ağ ve Araçlar** bölümünü açarak **Paylaş�
 2. Siteler hâlâ ISS DNS'inizi görüyorsa **DNS Sızıntı ve Fake-IP Testi** ile sızıntı olup olmadığını kontrol edin.
 3. AI/yayın servislerini ve en hızlı DNS sunucularını ölçmek için **Bağlantı Testi** ve **DNS Benchmark** çalıştırın.
 4. Kısıtlı operatör hatlarında ince ayar veya bant genişliği ölçümü için **SNI Zero-Rating Tarayıcı**, **Traceroute** ve **iPerf3** kullanın.
+
+## İlgili rehberler
+
+- [WARP uç noktaları ve dışa aktarma](/docs/warp-endpoints)

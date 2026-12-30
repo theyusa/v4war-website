@@ -9,6 +9,10 @@ group: get-started
 
 Follow these steps to go from a fresh install to a working, hardened VPN connection in under two minutes.
 
+## Smart Connect · V4War 3.1.2
+
+Add a V4War widget from the Android home screen. With Smart Connect active, the widget updates the selected member, country flag and latency after a switch.
+
 ## 1. Add servers or subscriptions
 
 Open the main **Profiles** screen and tap the **+** button in the top bar:
@@ -40,3 +44,7 @@ Open **Drawer → Routing** to manage rule profiles:
 4. Live upload/download speeds (`↑ / ↓`) appear in the bottom stats pill immediately once the tunnel is active.
 
 > **Security Note:** V4War enables **TLS Record Fragmentation** by default to improve resilience against SNI-based DPI filtering. You can fine-tune fragmentation or QUIC Opener behavior in **Settings → Presets** or per profile.
+
+## Related guides
+
+- [Subscription overrides](/docs/subscription-overrides)

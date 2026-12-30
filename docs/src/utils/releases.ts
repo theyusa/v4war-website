@@ -1,3 +1,5 @@
+import snapshot from '../data/release.json'
+
 export interface ApkDownloadItem {
   abi: 'arm64-v8a' | 'armeabi-v7a' | 'x86_64' | 'universal'
   fileName: string
@@ -29,38 +31,6 @@ export interface GitHubReleasePayload {
   assets?: GitHubAssetPayload[]
 }
 
-export const FALLBACK_RELEASE: ReleaseInfo = {
-  tagName: 'v2.1.3',
-  publishedAt: '2026-11-15',
-  htmlUrl: 'https://github.com/theyusa/V4War/releases/tag/v2.1.3',
-  sha256SumsUrl: 'https://github.com/theyusa/V4War/releases/download/v2.1.3/SHA256SUMS',
-  isFallback: true,
-  apks: [
-    {
-      abi: 'arm64-v8a',
-      fileName: 'V4War-2.1.3-arm64-v8a.apk',
-      sizeBytes: 47279623,
-      sizeLabel: '45.1 MB',
-      downloadUrl: 'https://github.com/theyusa/V4War/releases/download/v2.1.3/V4War-2.1.3-arm64-v8a.apk',
-      recommended: true,
-    },
-    {
-      abi: 'armeabi-v7a',
-      fileName: 'V4War-2.1.3-armeabi-v7a.apk',
-      sizeBytes: 47512239,
-      sizeLabel: '45.3 MB',
-      downloadUrl: 'https://github.com/theyusa/V4War/releases/download/v2.1.3/V4War-2.1.3-armeabi-v7a.apk',
-    },
-    {
-      abi: 'x86_64',
-      fileName: 'V4War-2.1.3-x86_64.apk',
-      sizeBytes: 49598421,
-      sizeLabel: '47.3 MB',
-      downloadUrl: 'https://github.com/theyusa/V4War/releases/download/v2.1.3/V4War-2.1.3-x86_64.apk',
-    },
-  ],
-}
-
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '—'
   const mb = bytes / (1024 * 1024)
@@ -83,9 +53,9 @@ const ABI_ORDER: Record<ApkDownloadItem['abi'], number> = {
   universal: 3,
 }
 
-export function parseGitHubRelease(payload: GitHubReleasePayload | null | undefined): ReleaseInfo {
+function normalizeRelease(payload: GitHubReleasePayload | null | undefined): ReleaseInfo | null {
   if (!payload || !payload.tag_name || !Array.isArray(payload.assets)) {
-    return FALLBACK_RELEASE
+    return null
   }
 
   const apks: ApkDownloadItem[] = []
@@ -110,19 +80,27 @@ export function parseGitHubRelease(payload: GitHubReleasePayload | null | undefi
   }
 
   if (apks.length === 0) {
-    return FALLBACK_RELEASE
+    return null
   }
 
   apks.sort((a, b) => ABI_ORDER[a.abi] - ABI_ORDER[b.abi])
 
   return {
     tagName: payload.tag_name,
-    publishedAt: payload.published_at ? payload.published_at.slice(0, 10) : FALLBACK_RELEASE.publishedAt,
+    publishedAt: payload.published_at ? payload.published_at.slice(0, 10) : '',
     htmlUrl: payload.html_url || `https://github.com/theyusa/V4War/releases/tag/${payload.tag_name}`,
     sha256SumsUrl,
     apks,
     isFallback: false,
   }
+}
+
+const bundled = normalizeRelease(snapshot)
+if (!bundled) throw new Error('Invalid release snapshot')
+export const FALLBACK_RELEASE: ReleaseInfo = { ...bundled, isFallback: true }
+
+export function parseGitHubRelease(payload: GitHubReleasePayload | null | undefined): ReleaseInfo {
+  return normalizeRelease(payload) ?? FALLBACK_RELEASE
 }
 
 export async function fetchLatestRelease(
@@ -137,6 +115,7 @@ export async function fetchLatestRelease(
 
   try {
     const response = await fetchImpl('https://api.github.com/repos/theyusa/V4War/releases/latest', {
+      cache: 'no-cache',
       headers: { Accept: 'application/vnd.github+json' },
       signal: controller?.signal,
     })

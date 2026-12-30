@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowRight, BookOpen, Download, Github, ShieldCheck, Smartphone, Wifi, Zap } from 'lucide-vue-next'
+import { ArrowRight, BookOpen, Download, Search, ShieldCheck, Smartphone, Wifi, Zap } from 'lucide-vue-next'
+import { modeName } from '../data/content'
 import type { Locale } from '../data/content'
-import { SITE_COPY } from '../data/content'
+import { labels, SITE_COPY } from '../data/content'
 import { buildHref } from '../utils/router'
 import type { MonochromeMode, SeedPreset, SurfaceMode } from '../utils/theme'
 import { MONOCHROME_THEMES, SEED_PRESETS, SURFACE_MODES } from '../utils/theme'
@@ -17,6 +18,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
+  search: []
   'update:surfaceMode': [mode: SurfaceMode]
   'update:seed': [seed: SeedPreset]
   navigate: [routePath: string]
@@ -24,7 +26,7 @@ const emit = defineEmits<{
 
 const phoneTab = ref<'live' | 'screenshot'>('live')
 const logoUrl = `${import.meta.env.BASE_URL}logo.png`
-const heroShotUrl = `${import.meta.env.BASE_URL}screenshots/appearance-theme-studio.webp?v=2.1.5b`
+const heroShotUrl = `${import.meta.env.BASE_URL}screenshots/appearance-theme-studio.webp`
 
 const quickSeeds = computed(() =>
   SEED_PRESETS.filter((s) => ['crimson', 'verdant-mint', 'blue', 'purple', 'cyan', 'amber'].includes(s.id)),
@@ -33,11 +35,11 @@ const quickSeeds = computed(() =>
 const activeSurfaceLabel = computed(() => {
   if (props.monochromeMode !== 'none') {
     const foundMono = MONOCHROME_THEMES.find((m) => m.id === props.monochromeMode)
-    if (foundMono) return props.locale === 'tr' ? foundMono.labelTr : foundMono.labelEn
+    if (foundMono) return modeName(props.locale, foundMono)
   }
   const found = SURFACE_MODES.find((m) => m.id === props.surfaceMode)
   if (!found) return props.surfaceMode
-  return props.locale === 'tr' ? found.labelTr : found.labelEn
+  return modeName(props.locale, found)
 })
 </script>
 
@@ -65,43 +67,18 @@ const activeSurfaceLabel = computed(() => {
           {{ SITE_COPY.hero.description[locale] }}
         </p>
 
+        <button type="button" class="guide-search" @click="emit('search')">
+          <Search :size="19" /><span>{{ labels.search[locale] }}</span><kbd dir="ltr">Ctrl K</kbd>
+        </button>
         <div class="hero-cta-row">
-          <a
-            :href="buildHref('/docs/overview')"
-            class="m3-btn m3-btn-primary"
-            data-testid="hero-docs-cta"
-            @click.prevent="emit('navigate', '/docs/overview')"
-          >
-            <BookOpen :size="16" />
-            <span>{{ SITE_COPY.hero.ctaDocs[locale] }}</span>
-            <ArrowRight :size="15" />
+          <a class="m3-btn m3-btn-primary" :href="buildHref('/docs/quick-start')" @click.prevent="emit('navigate', '/docs/quick-start')">
+            <BookOpen :size="17" /> {{ labels.start[locale] }}
           </a>
-
-          <a
-            :href="buildHref('/download')"
-            class="m3-btn m3-btn-tonal"
-            @click.prevent="emit('navigate', '/download')"
-          >
-            <Download :size="16" />
-            <span>{{ SITE_COPY.hero.ctaPrimary[locale] }} ({{ versionTag }})</span>
+          <a class="m3-btn m3-btn-tonal" :href="buildHref('/download')" @click.prevent="emit('navigate', '/download')">
+            <Download :size="17" /> {{ SITE_COPY.hero.ctaPrimary[locale] }}
           </a>
-
-          <a
-            :href="buildHref('/theme-studio')"
-            class="m3-btn m3-btn-tonal"
-            @click.prevent="emit('navigate', '/theme-studio')"
-          >
-            <span>{{ SITE_COPY.hero.ctaSecondary[locale] }}</span>
-          </a>
-
-          <a
-            href="https://github.com/theyusa/V4War"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="m3-btn m3-btn-tonal"
-          >
-            <Github :size="16" />
-            <span>{{ SITE_COPY.hero.ctaGithub[locale] }}</span>
+          <a class="release-link mono" :href="buildHref('/changelog')" @click.prevent="emit('navigate', '/changelog')">
+            {{ versionTag }} <ArrowRight :size="15" />
           </a>
         </div>
 
@@ -200,7 +177,7 @@ const activeSurfaceLabel = computed(() => {
                   :class="{ active: monochromeMode === 'none' && surfaceMode === mode.id }"
                   @click="emit('update:surfaceMode', mode.id)"
                 >
-                  {{ locale === 'tr' ? mode.labelTr : mode.labelEn }}
+                  {{ modeName(locale, mode) }}
                 </button>
               </div>
               <div class="mini-seed-row">
@@ -301,7 +278,7 @@ const activeSurfaceLabel = computed(() => {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: clamp(38px, 5.4vw, 74px);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.035em;
@@ -606,12 +583,37 @@ const activeSurfaceLabel = computed(() => {
 
 @media (max-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
   .hero-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+.guide-search {
+  display: flex; width: 100%; align-items: center; gap: 12px; border-radius: 18px;
+  background: var(--bg-glass); padding: 16px 18px; color: var(--text-secondary);
+  font: inherit; border: 1px solid var(--border-muted); margin-block: 10px 18px; cursor: pointer;
+}
+.guide-search:hover { border-color: var(--seed-accent) }
+.guide-search kbd { margin-inline-start: auto; font-size: 12px; background: var(--bg-pill); border: 1px solid var(--border-muted); padding: 4px 7px; border-radius: 6px }
+.release-link { display: flex; align-items: center; gap: 6px; padding: 10px; font-size: 14px }
+.hero-grid > * { min-width: 0 }
+.hero-metrics { gap: 0; border-top: 1px solid var(--border-muted); padding-top: 16px }
+.metric-card { box-shadow: none; border: none; background: none; padding-inline: 6px; overflow-wrap: anywhere }
+.hero-visual { position: relative; isolation: isolate }
+.hero-visual::before {
+  content: ''; z-index: -1; position: absolute; inset: -6% -28%; pointer-events: none;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 27px, var(--border-subtle) 28px, transparent 29px 45px);
+  mask-image: radial-gradient(ellipse, black 35%, transparent 73%); transform: rotate(-23deg);
+}
+@media (max-width: 480px) {
+  .hero { padding-top: 36px }
+  .hero-cta-row { gap: 6px }
+  .hero-cta-row .m3-btn { min-width: 0; font-size: 13px; padding-inline: 12px }
+  .hero-metrics { row-gap: 10px }
+  .hero-badge-row .eyebrow { white-space: normal; flex: 1; line-height: 1.5 }
+  .hero-badge-row svg { flex-shrink: 0 }
 }
 </style>

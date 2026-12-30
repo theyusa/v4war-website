@@ -9,6 +9,10 @@ group: routing-protocols
 
 V4War provides full rule-based traffic steering powered by Sing-box & Xray rule engines.
 
+## OR / AND · V4War 3.1.2
+
+Match any (OR) accepts one condition. AND requires all conditions. Check the live rule counter before and after visiting the site.
+
 ## Managing routing profiles
 
 Open **Drawer → Routing** to create, clone, import, or switch routing profiles:
@@ -35,3 +39,7 @@ Open **Drawer → Routing** to create, clone, import, or switch routing profiles
 
 - Built-in **Cloudflare WARP** generator supporting **WireGuard**, **AmneziaWG** (with QUIC signature obfuscation), and **MASQUE (HTTP/3)** with TLS fragmentation during registration.
 - **Chain Outbounds** — Combine multiple hops (including an **Auto Selector** as a hop) and run **hop-by-hop chain testing**.
+
+## Related guides
+
+- [Regional rules and live hits](/docs/regional-rules)

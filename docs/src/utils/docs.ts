@@ -1,5 +1,5 @@
 import { marked } from 'marked'
-import type { Locale } from '../data/content'
+import { type Locale } from '../data/content'
 
 export type DocGroupId =
   | 'get-started'
@@ -8,6 +8,7 @@ export type DocGroupId =
   | 'tools-appearance'
   | 'routing-protocols'
   | 'advanced'
+  | 'updates'
 
 export interface DocGroupMeta {
   id: DocGroupId
@@ -36,21 +37,16 @@ export interface DocPage {
 }
 
 export const DOC_GROUPS: DocGroupMeta[] = [
-  { id: 'get-started', label: { en: 'Get Started', tr: 'Başlangıç' } },
-  { id: 'android', label: { en: 'Android & System', tr: 'Android ve Sistem' } },
-  { id: 'hotspot', label: { en: 'Hotspot & Proxy Share', tr: 'Hotspot ve Proxy Paylaşım' } },
-  { id: 'tools-appearance', label: { en: 'Toolbox & Appearance', tr: 'Ağ Araçları ve Görünüm' } },
-  { id: 'routing-protocols', label: { en: 'Routing & Protocols', tr: 'Yönlendirme ve Protokoller' } },
-  { id: 'advanced', label: { en: 'Backup & Troubleshooting', tr: 'Yedekleme ve Sorun Giderme' } },
+  { id: 'get-started', label: { ru: 'Начало', zh: '入门', fa: 'شروع', en: 'Get Started', tr: 'Başlangıç' } },
+  { id: 'android', label: { ru: 'Android и система', zh: 'Android 与系统', fa: 'اندروید و سیستم', en: 'Android & System', tr: 'Android ve Sistem' } },
+  { id: 'hotspot', label: { ru: 'Раздача и прокси', zh: '热点与代理', fa: 'اشتراک و پروکسی', en: 'Hotspot & Proxy Share', tr: 'Hotspot ve Proxy Paylaşım' } },
+  { id: 'tools-appearance', label: { ru: 'Инструменты и темы', zh: '工具与外观', fa: 'ابزارها و ظاهر', en: 'Toolbox & Appearance', tr: 'Ağ Araçları ve Görünüm' } },
+  { id: 'routing-protocols', label: { ru: 'Маршруты и протоколы', zh: '路由与协议', fa: 'مسیریابی و پروتکل‌ها', en: 'Routing & Protocols', tr: 'Yönlendirme ve Protokoller' } },
+  { id: 'advanced', label: { ru: 'Копии и диагностика', zh: '备份与诊断', fa: 'پشتیبان و عیب‌یابی', en: 'Backup & Troubleshooting', tr: 'Yedekleme ve Sorun Giderme' } },
+  { id: 'updates', label: { en: '3.1.2 guides', tr: '3.1.2 rehberleri', ru: 'Гиды 3.1.2', zh: '3.1.2 指南', fa: 'راهنماهای ۳.۱.۲' } },
 ]
 
-const rawEnDocs = import.meta.glob('../../content/en/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
-
-const rawTrDocs = import.meta.glob('../../content/tr/*.md', {
+const rawDocs = import.meta.glob('../../content/*/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -232,23 +228,25 @@ function buildDocCollection(rawMap: Record<string, string>, locale: Locale): Doc
       html,
       headings,
       plainText,
-      githubEditUrl: `https://github.com/theyusa/V4War/edit/main/docs/content/${locale}/${fileName}`,
+      githubEditUrl: `https://github.com/theyusa/v4war-website/edit/main/docs/content/${locale}/${fileName}`,
     })
   }
   return pages.sort((a, b) => a.order - b.order)
 }
 
-const DOCS_BY_LOCALE: Record<Locale, DocPage[]> = {
-  en: buildDocCollection(rawEnDocs, 'en'),
-  tr: buildDocCollection(rawTrDocs, 'tr'),
-}
+const cache = new Map<Locale, DocPage[]>()
 
 export function getDocPages(locale: Locale): DocPage[] {
-  return DOCS_BY_LOCALE[locale]
+  const cached = cache.get(locale)
+  if (cached) return cached
+  const entries = Object.entries(rawDocs).filter(([path]) => path.includes('/' + locale + '/'))
+  const pages = buildDocCollection(Object.fromEntries(entries), locale)
+  cache.set(locale, pages)
+  return pages
 }
 
 export function getDocBySlug(locale: Locale, slug?: string): DocPage {
-  const pages = DOCS_BY_LOCALE[locale]
+  const pages = getDocPages(locale)
   if (!slug) return pages[0]
   return pages.find((p) => p.slug === slug) ?? pages[0]
 }
@@ -257,7 +255,7 @@ export function getPrevNextDocs(locale: Locale, slug: string): {
   prev: DocPage | null
   next: DocPage | null
 } {
-  const pages = DOCS_BY_LOCALE[locale]
+  const pages = getDocPages(locale)
   const idx = pages.findIndex((p) => p.slug === slug)
   if (idx === -1) {
     return { prev: null, next: pages[1] ?? null }
@@ -269,13 +267,15 @@ export function getPrevNextDocs(locale: Locale, slug: string): {
 }
 
 export function searchDocs(locale: Locale, query: string): DocPage[] {
-  const q = query.trim().toLowerCase()
-  const pages = DOCS_BY_LOCALE[locale]
-  if (!q) return pages
-  return pages.filter(
-    (p) =>
-      p.title.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q) ||
-      p.plainText.toLowerCase().includes(q),
-  )
+  const normalize = (s: string) => s.toLocaleLowerCase(locale).normalize('NFKD')
+    .replace(/\p{M}/gu, '').replace(/ı/g, 'i').replace(/ي/g, 'ی').replace(/ك/g, 'ک')
+  const words = normalize(query.trim()).split(/\s+/)
+  const rank = (page: DocPage) => {
+    const title = normalize(page.title + ' ' + page.slug)
+    return words.filter(word => title.includes(word)).length
+  }
+  return getDocPages(locale).filter(page => {
+    const text = normalize([page.title, page.slug, page.description, page.plainText].join(' '))
+    return words.every(word => text.includes(word))
+  }).sort((a, b) => rank(b) - rank(a))
 }

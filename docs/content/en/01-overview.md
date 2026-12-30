@@ -13,6 +13,10 @@ It combines upstream compatibility and daily synchronization with major Android-
 
 ![V4War Bento Home Dashboard](../../public/screenshots/home-screen.webp)
 
+## V4War 3.1.2
+
+Use Settings search to find a control. Profile badges distinguish protocol, engine and security. Group cards summarize protocols and active overrides.
+
 ## What V4War adds on top of upstream
 
 - **Compact Bento Home & IP Privacy Toggle** — Live speed, CPU/RAM/Connections sparklines, per-profile traffic ring, inline STUN/DNS/Connectivity quick tests, and a one-tap **eye toggle** on the Network card to mask exit & local IPs.
@@ -39,3 +43,11 @@ It combines upstream compatibility and daily synchronization with major Android-
 1. Follow **[Installation & Upgrade](/docs/installation)** to pick `oss` or `fdroid` APKs and verify checksums.
 2. Follow **[Quick Start](/docs/quick-start)** to import your first subscription or profile and connect.
 3. Explore **[Hotspot & Proxy Share](/docs/hotspot-share)** and **[16-in-1 Network Toolbox](/docs/network-toolbox)**.
+
+## Related guides
+
+- [Installation & Upgrade](/docs/installation)
+- [Quick Start](/docs/quick-start)
+- [Subscription overrides](/docs/subscription-overrides)
+- [Regional rules and live hits](/docs/regional-rules)
+- [WARP endpoints and export](/docs/warp-endpoints)

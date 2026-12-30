@@ -11,6 +11,10 @@ V4War'ın Material 3 Expressive arayüzünü özelleştirmek için **Ayarlar →
 
 ![V4War Ayarlar — Görünüm ve Theme Studio](../../public/screenshots/appearance-theme-studio.webp)
 
+## UI · V4War 3.1.2
+
+Görünüm bölümünde ekran ölçeğini (%75–150) ve yazı boyutunu (%75–175) ayrı ayarlayın. Canlı arka planlar Geometri, Dijital, Doğa ve Gökyüzü gruplarına ayrılır. Her açılışta değişmesi için rastgele seçimi açın.
+
 ## Live Preview (Canlı Önizleme) kartı
 
 **Görünüm** ekranının en üstündeki **Live Preview** kartı, aktif mod rozetini (`Pure AMOLED`), seçili profil kartının vurgu çubuğunu + `38 ms` / `64 ms` gecikme etiketlerini, alt hız çubuğunu (`↑ 1.8 MB/s • ↓ 24.6 MB/s`) ve bağlan düğmesini (FAB) anlık olarak gösterir.

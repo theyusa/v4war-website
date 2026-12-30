@@ -9,12 +9,12 @@ import {
 import { buildHref, parseAppLocation } from '../utils/router'
 
 describe('Markdown Documentation & Multi-Page Router', () => {
-  it('loads all 12 EN and 12 TR markdown guides in order with headings and HTML', () => {
+  it('loads all 15 EN and 15 TR markdown guides in order with headings and HTML', () => {
     const enPages = getDocPages('en')
     const trPages = getDocPages('tr')
 
-    expect(enPages).toHaveLength(12)
-    expect(trPages).toHaveLength(12)
+    expect(enPages).toHaveLength(15)
+    expect(trPages).toHaveLength(15)
     expect(enPages.map((p) => p.slug)).toEqual(trPages.map((p) => p.slug))
 
     for (const page of [...enPages, ...trPages]) {

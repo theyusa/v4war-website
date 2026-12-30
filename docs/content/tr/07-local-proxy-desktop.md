@@ -9,6 +9,10 @@ group: hotspot
 
 Root veya Shizuku bulunmayan cihazlarda bile **Local Proxy** sekmesi sayesinde aynı Wi-Fi veya Hotspot ağındaki cihazlar telefonunuzun VPN tünelini kullanabilir.
 
+## LAN · V4War 3.1.2
+
+Ağ değiştiğinde bilgisayar bağlanmıyorsa yeni Wi-Fi adresini kopyalayın. Port ve parolayı kontrol edin. İşiniz bitince dinleyiciyi kapatın.
+
 ## LAN Proxy Inbound (HTTP / SOCKS5)
 
 ![V4War Hotspot ve Proxy Paylaşımı — Local Proxy sekmesi](../../public/screenshots/hotspot-local-proxy.webp)

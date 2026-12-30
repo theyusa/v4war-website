@@ -9,6 +9,10 @@ group: get-started
 
 V4War distributes pre-built, reproducible APKs through [GitHub Releases](https://github.com/theyusa/V4War/releases).
 
+## Universal APK · V4War 3.1.2
+
+Choose **universal** when the CPU architecture is unknown. It includes multiple architectures in a larger file.
+
 ## Choose the right APK
 
 Pick the package matching your device CPU architecture:
@@ -19,7 +23,6 @@ Pick the package matching your device CPU architecture:
 | **`armeabi-v7a`** | Older 32-bit ARM phones and legacy Android TV sticks |
 | **`x86_64`** | Android emulators, Chromebooks, and x86_64 tablets |
 
-> **Tip:** If you are unsure which ABI your phone uses, start with `arm64-v8a`. Android will refuse incompatible ABIs cleanly during package verification.
 
 ## Download & verify SHA-256
 

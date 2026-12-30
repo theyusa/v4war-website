@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { Check, Copy, Download, ExternalLink, FileCheck2, Lock, RefreshCw, Route, Shield } from 'lucide-vue-next'
 import type { Locale } from '../data/content'
-import { SITE_COPY } from '../data/content'
+import { labels, SITE_COPY } from '../data/content'
 import type { ReleaseInfo } from '../utils/releases'
 
 defineProps<{
@@ -27,15 +27,15 @@ async function copyCommands() {
 
 function abiSubtitle(abi: string, locale: Locale): string {
   if (abi === 'arm64-v8a') {
-    return locale === 'tr' ? 'Modern telefon ve tabletler (2015+)' : 'Most modern Android phones & tablets'
+    return ({ en: 'Most modern Android phones & tablets', tr: 'Modern telefon ve tabletler (2015+)', ru: 'Современные телефоны и планшеты', zh: '多数手机与平板', fa: 'گوشی‌ها و تبلت‌های جدید' })[locale]
   }
   if (abi === 'armeabi-v7a') {
-    return locale === 'tr' ? 'Eski 32-bit ARM cihazlar' : 'Older 32-bit ARM devices'
+    return ({ en: 'Older 32-bit ARM devices', tr: 'Eski 32-bit ARM cihazlar', ru: 'Старые 32-битные ARM', zh: '旧款 32 位 ARM', fa: 'دستگاه‌های قدیمی ARM سی‌ودوبیتی' })[locale]
   }
   if (abi === 'x86_64') {
-    return locale === 'tr' ? 'Emülatörler ve x86_64 Android sistemler' : 'Emulators & x86_64 Android systems'
+    return ({ en: 'Emulators & x86_64 Android systems', tr: 'Emülatörler ve x86_64 Android sistemler', ru: 'Эмуляторы и Android x86_64', zh: '模拟器及 x86_64 安卓设备', fa: 'شبیه‌ساز و اندروید x86_64' })[locale]
   }
-  return locale === 'tr' ? 'Evrensel paket' : 'Universal package'
+  return ({ en: 'Universal package', tr: 'Evrensel paket', ru: 'Универсальный APK', zh: '通用安装包', fa: 'بستهٔ عمومی' })[locale]
 }
 </script>
 
@@ -55,6 +55,7 @@ function abiSubtitle(abi: string, locale: Locale): string {
           </div>
 
           <div class="release-meta-pills">
+            <span v-if="release.isFallback" class="m3-pill">{{ labels.saved[locale] }}</span>
             <span class="m3-pill mono">{{ release.tagName }}</span>
             <span class="m3-pill mono">{{ release.publishedAt }}</span>
             <a
@@ -80,7 +81,7 @@ function abiSubtitle(abi: string, locale: Locale): string {
             <div class="apk-top">
               <span class="apk-abi mono">{{ apk.abi }}</span>
               <span v-if="apk.recommended" class="apk-badge">
-                {{ locale === 'tr' ? 'Önerilen' : 'Recommended' }}
+                {{ ({ en: 'Recommended', tr: 'Önerilen', ru: 'Рекомендуется', zh: '推荐', fa: 'پیشنهادی' })[locale] }}
               </span>
             </div>
             <div class="apk-sub">{{ abiSubtitle(apk.abi, locale) }}</div>
@@ -101,7 +102,7 @@ function abiSubtitle(abi: string, locale: Locale): string {
               <button type="button" class="copy-btn mono" @click="copyCommands">
                 <Check v-if="copied" :size="14" />
                 <Copy v-else :size="14" />
-                <span>{{ copied ? (locale === 'tr' ? 'Kopyalandı' : 'Copied') : (locale === 'tr' ? 'Kopyala' : 'Copy') }}</span>
+                <span>{{ copied ? (({ en: 'Copied', tr: 'Kopyalandı', ru: 'Скопировано', zh: '已复制', fa: 'کپی شد' })[locale]) : (({ en: 'Copy', tr: 'Kopyala', ru: 'Копировать', zh: '复制', fa: 'کپی' })[locale]) }}</span>
               </button>
               <a
                 :href="release.htmlUrl"
@@ -110,7 +111,7 @@ function abiSubtitle(abi: string, locale: Locale): string {
                 class="copy-btn mono"
               >
                 <ExternalLink :size="14" />
-                <span>Releases</span>
+                <span>GitHub ↗</span>
               </a>
             </div>
           </div>

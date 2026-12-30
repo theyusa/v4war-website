@@ -9,6 +9,10 @@ group: routing-protocols
 
 V4War, Sing-box ve Xray kural motorlarıyla çalışan esnek bir trafik yönlendirme sistemi sunar.
 
+## OR / AND · V4War 3.1.2
+
+Herhangi biri (OR) için tek koşul yeterlidir. AND seçildiğinde tüm koşullar sağlanmalıdır. Siteyi açmadan önce ve sonra canlı kural sayacına bakın.
+
 ## Yönlendirme profillerini yönetme
 
 Kural profilleri oluşturmak, klonlamak, içe aktarmak veya değiştirmek için **Çekmece → Yönlendirme** ekranını açın:
@@ -35,3 +39,7 @@ Kural profilleri oluşturmak, klonlamak, içe aktarmak veya değiştirmek için 
 
 - **Cloudflare WARP** oluşturucu: kayıt sırasında TLS parçalama desteğiyle **WireGuard**, **AmneziaWG** (QUIC imza gizlemeli) ve **MASQUE (HTTP/3)** profilleri üretir.
 - **Zincir (Chain) Çıkışlar** — Birden fazla atlamayı (atlama olarak **Auto Selector** dahil) birleştirin ve **atlama bazlı zincir testi** çalıştırın.
+
+## İlgili rehberler
+
+- [Bölgesel kurallar ve canlı eşleşmeler](/docs/regional-rules)

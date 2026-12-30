@@ -9,6 +9,10 @@ group: get-started
 
 Sıfır kurulumdan güçlendirilmiş ve çalışır bir VPN bağlantısına iki dakikadan kısa sürede ulaşmak için aşağıdaki adımları izleyin.
 
+## Smart Connect · V4War 3.1.2
+
+Android ana ekranından V4War widget’ı ekleyin. Smart Connect sunucu değiştirdiğinde etkin üyenin adı, ülke bayrağı ve gecikme değeri yenilenir.
+
 ## 1. Sunucu veya abonelik ekleme
 
 Ana **Profiller** ekranını açın ve üst çubuktaki **+** düğmesine dokunun:
@@ -40,3 +44,7 @@ Kural profillerini yönetmek için **Çekmece → Yönlendirme** ekranını aç�
 4. Tünel açıldığında alt durum çubuğunda anlık yükleme/indirme hızları (`↑ / ↓`) görünür.
 
 > **Güvenlik Notu:** V4War, SNI tabanlı DPI filtrelemelerine karşı dayanıklılık için **TLS Kayıt Parçalama (Fragment)** özelliğini varsayılan olarak açık tutar. İsterseniz **Ayarlar → Ön Ayarlar (Presets)** veya profil düzenleyiciden ince ayar yapabilirsiniz.
+
+## İlgili rehberler
+
+- [Yerel abonelik ayarları](/docs/subscription-overrides)

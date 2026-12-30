@@ -26,20 +26,16 @@ const activeTab = ref<LabTab>('all')
         <div>
           <div class="eyebrow">
             <Cpu :size="14" />
-            <span>{{ locale === 'tr' ? 'İnteraktif Özellik Laboratuvarı' : 'Interactive Feature Lab' }}</span>
+            <span>{{ ({ en: 'Interactive Feature Lab', tr: 'İnteraktif Özellik Laboratuvarı', ru: 'Возможности', zh: '功能探索', fa: 'کاوش امکانات' })[locale] }}</span>
           </div>
           <h1 class="explore-title">
             {{
-              locale === 'tr'
-                ? 'Hotspot Motorları, Ağ Araçları & Protokol Matrisi'
-                : 'Hotspot Backends, Network Toolbox & Protocol Matrix'
+              ({ en: 'Hotspot Backends, Network Toolbox & Protocol Matrix', tr: 'Hotspot Motorları, Ağ Araçları & Protokol Matrisi', ru: 'Раздача, диагностика и протоколы', zh: '热点、网络工具与协议', fa: 'اشتراک، ابزارها و پروتکل‌ها' })[locale]
             }}
           </h1>
           <p class="explore-sub">
             {{
-              locale === 'tr'
-                ? 'Tüm teknik simülatörleri tek yerde deneyin ve ilgili adım adım dokümanlara tek tıkla geçin.'
-                : 'Test all technical simulators in one dedicated workspace and jump directly to matching documentation guides.'
+              ({ en: 'Test all technical simulators in one dedicated workspace and jump directly to matching documentation guides.', tr: 'Tüm teknik simülatörleri tek yerde deneyin ve ilgili adım adım dokümanlara tek tıkla geçin.', ru: 'Выберите раздел и изучите примеры.', zh: '选择功能查看示例和指南。', fa: 'بخشی را برای دیدن نمونه و راهنما انتخاب کنید.' })[locale]
             }}
           </p>
         </div>
@@ -51,7 +47,7 @@ const activeTab = ref<LabTab>('all')
             :class="{ active: activeTab === 'all' }"
             @click="activeTab = 'all'"
           >
-            {{ locale === 'tr' ? 'Tümü' : 'All Modules' }}
+            {{ ({ en: 'All Modules', tr: 'Tümü', ru: 'Все', zh: '全部', fa: 'همه' })[locale] }}
           </button>
           <button
             type="button"
@@ -69,7 +65,7 @@ const activeTab = ref<LabTab>('all')
             @click="activeTab = 'toolbox'"
           >
             <Wrench :size="14" />
-            <span>{{ locale === 'tr' ? 'Ağ Araçları' : 'Toolbox' }}</span>
+            <span>{{ ({ en: 'Toolbox', tr: 'Ağ Araçları', ru: 'Инструменты', zh: '工具', fa: 'ابزارها' })[locale] }}</span>
           </button>
           <button
             type="button"
@@ -78,7 +74,7 @@ const activeTab = ref<LabTab>('all')
             @click="activeTab = 'protocols'"
           >
             <Activity :size="14" />
-            <span>{{ locale === 'tr' ? 'Protokoller' : 'Protocols' }}</span>
+            <span>{{ ({ en: 'Protocols', tr: 'Protokoller', ru: 'Протоколы', zh: '协议', fa: 'پروتکل‌ها' })[locale] }}</span>
           </button>
 
           <a
@@ -87,7 +83,7 @@ const activeTab = ref<LabTab>('all')
             @click.prevent="emit('navigate', '/docs/hotspot-share')"
           >
             <BookOpen :size="14" />
-            <span>{{ locale === 'tr' ? 'Hotspot Rehberi' : 'Hotspot Docs' }}</span>
+            <span>{{ ({ en: 'Hotspot Docs', tr: 'Hotspot Rehberi', ru: 'Инструкция', zh: '共享指南', fa: 'راهنمای اشتراک' })[locale] }}</span>
           </a>
         </div>
       </div>

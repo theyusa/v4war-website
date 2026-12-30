@@ -1,6 +1,6 @@
 ---
 title: Hotspot & Proxy Share (Shizuku & Root)
-description: Share your VPN over Wi-Fi Hotspot, USB RNDIS, or Bluetooth PAN using Auto, Shizuku TUN, or Root iptables.
+description: Share your VPN over Wi-Fi Hotspot, USB RNDIS, Ethernet, or Bluetooth PAN using Auto, Shizuku TUN, or Root iptables.
 order: 6
 group: hotspot
 ---
@@ -10,6 +10,10 @@ group: hotspot
 Open **Tools → Network → Hotspot & Proxy Share** to turn your Android device into a transparent VPN gateway for laptops, phones, tablets, and gaming consoles.
 
 ![V4War Hotspot & Proxy Share — Hotspot tab](../../public/screenshots/hotspot-share.webp)
+
+## USB & Ethernet · V4War 3.1.2
+
+With Shizuku or root, select USB or USB-to-Ethernet and check its route badge. On VPN disconnect, block traffic, stop the hotspot or allow direct internet. **Do Nothing permits direct traffic**. Check the sharing log if a channel loses its route.
 
 ## Sharing backends compared
 
@@ -26,7 +30,7 @@ Open **Tools → Network → Hotspot & Proxy Share** to turn your Android device
 2. Start your active VPN tunnel in V4War.
 3. Open **Tools → Network → Hotspot & Proxy Share → Hotspot**.
 4. Under **Share Method**, select **Shizuku (Rootless)** (or **Auto**).
-5. Pick your **Tethering Channel**: **Wi-Fi**, **USB** (RNDIS with automatic reset/recovery hardening), or **Bluetooth** (PAN), or tap **System Hotspot Settings** to enable your phone's hotspot.
+5. Pick your **Tethering Channel**: **Wi-Fi**, **USB** (RNDIS with automatic reset/recovery hardening), **Ethernet**, or **Bluetooth** (PAN), or tap **System Hotspot Settings** to enable your phone's hotspot.
 6. Toggle **Share VPN over Hotspot** ON.
 
 ### Shizuku & Recovery Status panel

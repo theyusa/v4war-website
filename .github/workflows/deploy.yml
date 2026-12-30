@@ -29,6 +29,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install dependencies
         run: npm ci
+      - name: Refresh release and changelog snapshots
+        run: node scripts/sync-releases.mjs
       - name: Run landing page tests
         run: npm test
       - name: Build Vite landing page

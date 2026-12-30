@@ -9,6 +9,10 @@ group: android
 
 V4War supports two primary service modes under **Settings → General → Service Mode**, plus granular DNS and per-app controls.
 
+## VPN / TUN · V4War 3.1.2
+
+Open VPN / TUN or Proxy directly in Settings. After changing the per-app list, reconnect and compare one included app with an excluded app.
+
 ## VPN mode vs Proxy-only mode
 
 | Mode | How traffic is captured | Best for |

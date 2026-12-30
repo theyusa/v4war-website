@@ -13,6 +13,10 @@ Open **Tools → Network & Tools** from the navigation drawer to access sixteen 
 
 ![V4War Tools — Benchmark, Scanners, Lookup & System](../../public/screenshots/tools-network-more.webp)
 
+## WARP · V4War 3.1.2
+
+Open the endpoint picker from a supported profile editor. Compare results on the same network and review profile history before changing servers.
+
 ## Sharing & Monitoring
 
 | Tool | What It Inspects | Key Highlights |
@@ -50,3 +54,7 @@ Open **Tools → Network & Tools** from the navigation drawer to access sixteen 
 2. Run **DNS Leak & Fake-IP Check** if websites still resolve through your ISP's DNS.
 3. Run **Connectivity Test** or **DNS Benchmark** to verify AI/streaming reachability and fastest resolver speeds.
 4. Use **SNI Zero-Rating Scanner**, **Traceroute**, or **iPerf3** when tuning restricted mobile links or comparing server throughput.
+
+## Related guides
+
+- [WARP endpoints and export](/docs/warp-endpoints)

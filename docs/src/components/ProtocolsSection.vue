@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { Blocks, Search } from 'lucide-vue-next'
+import { modeName } from '../data/content'
 import type { Locale, ProtocolItem } from '../data/content'
 import { PROTOCOLS, SITE_COPY } from '../data/content'
 
@@ -58,7 +59,7 @@ const filteredProtocols = computed(() => {
             :data-testid="`protocol-cat-${cat.id}`"
             @click="activeCategory = cat.id"
           >
-            {{ locale === 'tr' ? cat.labelTr : cat.labelEn }}
+            {{ modeName(locale, cat) }}
           </button>
         </div>
 

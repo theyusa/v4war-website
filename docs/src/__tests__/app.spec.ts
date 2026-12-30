@@ -46,7 +46,7 @@ describe('V4War Multi-Page App', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain('V4War')
-    expect(wrapper.text()).toContain('Next-Gen Android')
+    expect(wrapper.text()).toContain('VPN & proxy')
     expect(wrapper.find('[data-testid="pillar-card-docs"]').exists()).toBe(true)
     expect(wrapper.get('[data-testid="nav-link-docs"]').attributes('href')).toBe('/docs/overview')
     expect(wrapper.find('[data-testid="showcase-appearance"]').exists()).toBe(true)
@@ -67,8 +67,8 @@ describe('V4War Multi-Page App', () => {
     expect(wrapper.find('[data-testid="faq-answer-1"]').exists()).toBe(true)
 
     // Locale switch
-    await wrapper.get('[data-testid="locale-toggle"]').trigger('click')
-    expect(wrapper.text()).toContain('Yeni Nesil Android')
+    await wrapper.get('[data-testid="locale-toggle"]').setValue('tr')
+    expect(wrapper.text()).toContain('Android için')
     expect(document.documentElement.lang).toBe('tr')
   })
 

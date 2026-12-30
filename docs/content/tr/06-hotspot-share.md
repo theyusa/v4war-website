@@ -1,6 +1,6 @@
 ---
 title: Hotspot ve Proxy Paylaşım (Shizuku & Root)
-description: VPN bağlantınızı Auto, Shizuku TUN veya Root iptables ile Wi-Fi Hotspot, USB RNDIS ve Bluetooth PAN üzerinden paylaşın.
+description: VPN bağlantınızı Auto, Shizuku TUN veya Root iptables ile Wi-Fi Hotspot, USB RNDIS, Ethernet ve Bluetooth PAN üzerinden paylaşın.
 order: 6
 group: hotspot
 ---
@@ -10,6 +10,10 @@ group: hotspot
 Android cihazınızı dizüstü bilgisayarlar, telefonlar, tabletler ve oyun konsolları için şeffaf bir VPN ağ geçidine dönüştürmek üzere **Araçlar → Ağ → Hotspot ve Proxy Paylaşımı** ekranını açın.
 
 ![V4War Hotspot ve Proxy Paylaşımı — Hotspot sekmesi](../../public/screenshots/hotspot-share.webp)
+
+## USB & Ethernet · V4War 3.1.2
+
+Shizuku veya root ile USB ya da USB üzerinden Ethernet seçip kanalın rota rozetine bakın. VPN kesildiğinde trafiği engelleyebilir veya erişim noktasını kapatabilirsiniz. **Hiçbir şey yapma seçeneği doğrudan internet erişimine izin verir**. Rota kaybolursa paylaşım günlüğünü inceleyin.
 
 ## Paylaşım modlarının karşılaştırması
 
@@ -26,7 +30,7 @@ Android cihazınızı dizüstü bilgisayarlar, telefonlar, tabletler ve oyun kon
 2. V4War içinde aktif VPN tünelinizi başlatın.
 3. **Araçlar → Ağ → Hotspot ve Proxy Paylaşımı → Hotspot** sekmesini açın.
 4. **Paylaşım Yöntemi (Share Method)** alanından **Shizuku (Rootless)** (veya **Auto**) seçeneğini seçin.
-5. **Tethering Kanalları** bölümünden **Wi-Fi**, **USB** (otomatik RNDIS sıfırlama/kurtarmalı) veya **Bluetooth** seçin ya da **System Hotspot Settings** düğmesiyle telefonunuzun erişim noktasını açın.
+5. **Tethering Kanalları** bölümünden **Wi-Fi**, **USB** (otomatik RNDIS sıfırlama/kurtarmalı), **Ethernet** veya **Bluetooth** seçin ya da **System Hotspot Settings** düğmesiyle telefonunuzun erişim noktasını açın.
 6. **Share VPN over Hotspot** anahtarını etkinleştirin.
 
 ### Shizuku & Recovery Status paneli

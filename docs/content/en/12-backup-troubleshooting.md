@@ -7,6 +7,10 @@ group: advanced
 
 # AdBlock, Backups, Logs & Troubleshooting
 
+## PCAP · V4War 3.1.2
+
+For a reproducible issue, enable PCAP capture in Core settings, reproduce once and stop capture. Treat the file as sensitive. Compare Profile → History & quality with the failure time.
+
 ## AdBlock & DNS Guard
 
 Open **AdBlock** from the navigation drawer to enable system-wide DNS and domain filtering directly inside V4War:

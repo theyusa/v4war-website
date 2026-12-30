@@ -9,6 +9,10 @@ group: android
 
 Android OEMs aggressively kill background services unless battery and notification permissions are configured properly.
 
+## WakeLock · V4War 3.1.2
+
+For lock-screen disconnects, test **Settings → General → Battery → Keep CPU awake**. Turn it off if it makes no difference, as it can increase battery use.
+
 ## Required & recommended permissions
 
 1. **VPN Permission** — Requested by Android the first time you start VPN (TUN) mode. Required to route system traffic through Sing-box/Xray.

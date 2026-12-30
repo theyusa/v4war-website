@@ -9,6 +9,10 @@ group: get-started
 
 V4War, derlenmiş ve doğrulanabilir APK paketlerini [GitHub Releases](https://github.com/theyusa/V4War/releases) üzerinden yayınlar.
 
+## Universal APK · V4War 3.1.2
+
+İşlemci mimarisini bilmiyorsanız **universal** paketini seçebilirsiniz. Birden fazla mimari içerdiği için dosya daha büyüktür.
+
 ## Doğru APK mimarisini seçme
 
 Android cihazınızın işlemci mimarisine uygun paketi indirin:
@@ -19,7 +23,6 @@ Android cihazınızın işlemci mimarisine uygun paketi indirin:
 | **`armeabi-v7a`** | Eski 32-bit ARM telefonlar ve eski Android TV cihazları |
 | **`x86_64`** | Android emülatörleri, Chromebook'lar ve x86_64 tabletler |
 
-> **İpucu:** Cihazınızın mimarisinden emin değilseniz `arm64-v8a` ile başlayın. Uyumsuz bir ABI yüklenmeye çalışıldığında Android kurulum öncesinde güvenli şekilde uyarır.
 
 ## İndirme ve SHA-256 doğrulama
 

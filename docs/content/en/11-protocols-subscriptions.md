@@ -13,6 +13,10 @@ V4War unifies **Sing-box** and **Xray-core** inside `V4WarCore`, paired with 7 m
 
 ![V4War Protocol Plugins Hub](../../public/screenshots/protocol-plugins.webp)
 
+## Xray & NaiveProxy · V4War 3.1.2
+
+Xray outbound support now includes hysteria, masque, wireguard, http and loopback. Clash entries with `type: naive` use the NaiveProxy plugin. Check the engine badge after import.
+
 ## Native core protocol matrix (built-in)
 
 | Category | Protocols & Transports |
@@ -44,3 +48,8 @@ Open **Settings → Protocol Plugins** to install, update, or configure any of t
 - **Import Group Picker** — Adding links, QR codes, or files asks cleanly whether to place configs into the Default group, Current group, or a new group.
 - **Supported Formats** — Standard URI share links, **Sing-box JSON**, **v2rayN**, **Shadowsocks (SIP008)**, **Clash** outbound import, **`.ovpn`** profiles, and **Happ** routing import.
 - **Custom Subscription SNI & Deep Links** — Override TLS SNI per subscription and import via `sn://` or `throne://` links.
+
+## Related guides
+
+- [Subscription overrides](/docs/subscription-overrides)
+- [WARP endpoints and export](/docs/warp-endpoints)

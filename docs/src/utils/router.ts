@@ -1,4 +1,4 @@
-export type AppPageName = 'home' | 'docs' | 'theme-studio' | 'explore' | 'download'
+export type AppPageName = 'home' | 'changelog' | 'docs' | 'theme-studio' | 'explore' | 'download'
 
 export interface ParsedRoute {
   page: AppPageName
@@ -45,6 +45,10 @@ export function parseAppLocation(
 
   if (rel === '/' || rel === '/index.html') {
     return { page: 'home', docSlug: 'overview', hash, canonicalPath: '/' }
+  }
+
+  if (rel === '/changelog' || rel === '/docs/changelog') {
+    return { page: 'changelog', docSlug: '', hash, canonicalPath: '/changelog' }
   }
 
   if (rel === '/docs') {

@@ -9,6 +9,10 @@ group: android
 
 V4War, **Ayarlar → Genel → Servis Modu** altında iki ana çalışma modu ile ayrıntılı TUN ve DNS denetimi sunar.
 
+## VPN / TUN · V4War 3.1.2
+
+Ayarlar içinde VPN / TUN ve Proxy bölümlerine doğrudan ulaşabilirsiniz. Uygulama listesini değiştirdiğinizde yeniden bağlanın. Liste içinden ve dışından birer uygulamayla sonucu sınayın.
+
 ## VPN modu vs Yalnızca Proxy modu
 
 | Mod | Trafiği yakalama biçimi | En uygun kullanım |

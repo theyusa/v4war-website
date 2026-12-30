@@ -17,6 +17,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
+  search: []
   'update:surfaceMode': [mode: SurfaceMode]
   'update:seed': [seed: SeedPreset]
   navigate: [routePath: string]
@@ -35,6 +36,7 @@ function getPillarIcon(id: string) {
 <template>
   <div class="home-page">
     <HeroSection
+      @search="emit('search')"
       :locale="locale"
       :version-tag="versionTag"
       :recommended-download-url="recommendedDownloadUrl"
