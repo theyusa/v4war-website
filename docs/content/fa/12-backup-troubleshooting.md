@@ -16,3 +16,5 @@ group: advanced
 اگر پس از تغییر AdBlock سایتی باز نشد گزارش مسدودسازی را ببینید. خطاها را براساس هسته جدا و کلیدها، پیوندها و نشانی‌ها را از گزارش حذف کنید. ضبط PCAP را پس از آزمون در تنظیمات هسته خاموش کنید.
 
 ![پشتیبان و رفع اشکال](/screenshots/backup-webdav.webp)
+
+![AdBlock](/screenshots/adblock-overview.webp)

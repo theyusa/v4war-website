@@ -910,4 +910,39 @@ watch(
   .docs-main { padding-inline: 14px }
   .docs-meta-bar { flex-wrap: wrap }
 }
+.doc-prose :deep(.doc-figure-frame) {
+  width: min(100%, 310px);
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.doc-prose :deep(.doc-figure-frame img) { display: block }
+.doc-prose :deep([data-shot="profiles-list"]::after),
+.doc-prose :deep([data-shot="subscription-overrides"]::after),
+.doc-prose :deep([data-shot="hotspot-share-info"]::after) {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #ffd078;
+  box-shadow: 0 0 0 2px #0009, 0 0 14px #ffbb4340;
+  border-radius: 10px;
+}
+.doc-prose :deep([data-shot="profiles-list"]::after) {
+  inset-inline-end: 2.5%;
+  top: 5.8%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.doc-prose :deep([data-shot="subscription-overrides"]::after) {
+  inset: 29% 3% 47.5%;
+}
+.doc-prose :deep([data-shot="subscription-overrides"][href*="/tr/"]::after) {
+  inset-block: 30.5% 46%;
+}
+.doc-prose :deep([data-shot="hotspot-share-info"]::after) {
+  inset: 55.5% 3% 30%;
+}
 </style>

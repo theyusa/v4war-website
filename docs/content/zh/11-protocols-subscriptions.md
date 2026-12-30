@@ -21,3 +21,7 @@ group: routing-protocols
 
 - [订阅本地覆写](/docs/subscription-overrides)
 - [WARP 端点与导出](/docs/warp-endpoints)
+
+打开配置列表的显示菜单，开启安全状态与核心名称。黄色代表 Xray，蓝色代表 sing-box，绿色显示安全类型。
+
+![Xray · sing-box · TLS](/screenshots/profiles-list.webp)

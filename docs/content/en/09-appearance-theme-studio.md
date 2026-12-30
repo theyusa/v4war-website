@@ -15,6 +15,8 @@ Open **Settings → Appearance** (or try the interactive **[Theme Studio](/theme
 
 Under Appearance, adjust display scale (75–150%) separately from font size (75–175%). Live backgrounds are grouped into Geometry, Digital, Nature and Sky. Choose Random on launch to vary the background.
 
+![Mesh live background preview](/screenshots/live-background.webp)
+
 ## Live Preview card
 
 At the top of **Appearance**, the always-open **Live Preview** card shows an interactive miniature rendering of V4War's profile grid, active mode badge (e.g. `Pure AMOLED`), selected card accent bar + `38 ms` / `64 ms` latency chips, live `↑ / ↓` stats pill, and connect FAB.

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { screenshotUrl } from '../utils/screenshots'
 import { computed, ref, watch } from 'vue'
 import {
   Check,
@@ -51,7 +52,7 @@ const redChannel = ref(225)
 const greenChannel = ref(29)
 const blueChannel = ref(36)
 
-const appearanceShotUrl = `${import.meta.env.BASE_URL}screenshots/appearance-theme-studio.webp`
+const appearanceShotUrl = computed(() => screenshotUrl('appearance-theme-studio.webp', props.locale))
 
 function syncChannelsFromHex(hex: string) {
   const clean = hex.replace('#', '')

@@ -1,11 +1,11 @@
 ---
-title: 16-in-1 Network Toolbox
-description: Master V4War's 16 built-in Tools → Network diagnostics including STUN NAT, DNS Leak, iPerf3, Traceroute, SNI Scanner, Port Scanner, and GPS Locator.
+title: 18-in-1 Network Toolbox
+description: Master V4War's 18 built-in Tools → Network diagnostics including STUN NAT, DNS Leak, iPerf3, Traceroute, SNI Scanner, Port Scanner, and GPS Locator.
 order: 8
 group: tools-appearance
 ---
 
-# 16-in-1 Network Toolbox
+# 18-in-1 Network Toolbox
 
 Open **Tools → Network & Tools** from the navigation drawer to access sixteen built-in utilities organized across **Sharing & Monitoring**, **Diagnostics & Testing**, **Lookup**, and **Network & System**.
 
@@ -37,6 +37,8 @@ Open the endpoint picker from a supported profile editor. Compare results on the
 | **DNS Benchmark** | Resolver latency ranking | Concurrently benchmarks DoH, DoT, DoQ, and UDP resolvers and ranks fastest responses |
 | **SNI Zero-Rating Scanner** | TLS/HTTPS SNI reachability | Scans candidate hostnames to identify CDN-fronted or zero-rated domains on carrier networks |
 | **Port Scanner** | Fast concurrent TCP probe | Checks common proxy/web presets or custom start–end TCP port ranges |
+| **DNS Tunnel Resolver Scanner** | Resolver compatibility | DNSTT, SlipNet and MasterDNS |
+| **WARP Endpoint Finder** | Endpoint latency | [Choose from a profile](/docs/warp-endpoints) |
 
 ## Lookup & Network / System
 

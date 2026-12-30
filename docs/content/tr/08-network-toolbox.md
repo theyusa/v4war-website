@@ -1,13 +1,13 @@
 ---
-title: 16'sı 1 Arada Ağ Araç Kutusu
+title: 18’i 1 Arada Ağ Araç Kutusu
 description: Araçlar → Ağ altındaki STUN NAT, DNS Sızıntı, iPerf3, Traceroute, DNS Benchmark, SNI Tarayıcı, Port Tarayıcı ve GPS Konum Belirleyici rehberi.
 order: 8
 group: tools-appearance
 ---
 
-# 16'sı 1 Arada Ağ Araç Kutusu
+# 18’i 1 Arada Ağ Araç Kutusu
 
-Yan çekmeceden **Araçlar → Ağ ve Araçlar** bölümünü açarak **Paylaşım ve İzleme**, **Tanılama ve Testler**, **Sorgulama** ve **Ağ ve Sistem** başlıkları altında gruplanmış 16 yerleşik araca ulaşabilirsiniz.
+Yan çekmeceden **Araçlar → Ağ ve Araçlar** bölümünü açarak **Paylaşım ve İzleme**, **Tanılama ve Testler**, **Sorgulama** ve **Ağ ve Sistem** başlıkları altında gruplanmış 18 yerleşik araca ulaşabilirsiniz.
 
 ![V4War Araçlar — Paylaşım ve Temel Tanılama](../../public/screenshots/tools-network.webp)
 
@@ -37,6 +37,8 @@ Desteklenen profilin düzenleyicisinden uç nokta seçiciyi açın. Sonuçları 
 | **DNS Benchmark** | Çözümleyici hız sıralaması | DoH, DoT, DoQ ve UDP DNS sunucularını eşzamanlı kıyaslar ve en hızlıya göre sıralar |
 | **SNI Zero-Rating Tarayıcı** | TLS/HTTPS SNI erişilebilirliği | Operatör ağlarında CDN-fronted veya sıfır ücretli (zero-rated) alan adlarını tespit etmek için SNI taraması yapar |
 | **Port Tarayıcı** | Hızlı eşzamanlı TCP yoklaması | Yaygın servis önayarlarını veya özel başlangıç–bitiş port aralıklarını tarar |
+| **DNS çözümleyici taraması** | Çözümleyici uyumluluğu | DNSTT, SlipNet ve MasterDNS |
+| **WARP uç noktası bulucu** | Gecikme karşılaştırması | [Profilde seçim](/docs/warp-endpoints) |
 
 ## Sorgulama & Ağ ve Sistem
 

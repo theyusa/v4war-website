@@ -22,7 +22,7 @@ Use Settings search to find a control. Profile badges distinguish protocol, engi
 - **Compact Bento Home & IP Privacy Toggle** — Live speed, CPU/RAM/Connections sparklines, per-profile traffic ring, inline STUN/DNS/Connectivity quick tests, and a one-tap **eye toggle** on the Network card to mask exit & local IPs.
 - **External Protocol Plugins (`theyusa/v4war-plugins`)** — Keeps the main APK lean and 100% F-Droid compliant while supporting 7 real multi-ABI native engines (**Tor**, **DNSTT**, **Juicity**, **Mieru**, **NaiveProxy**, **MasterDNS**, **SlipNet**) with in-app SHA-256 verification and permanent-key OTA updates (`oss`).
 - **AdBlock & DNS Guard** — Built-in DNS/tracker blocker with **103 filter lists** (414,000+ rules), whitelist management, 24H/7D/30D telemetry, and per-app bypass rules.
-- **16-in-1 Network Toolbox** — Built-in diagnostic suite under **Tools → Network & Tools**, including RFC 5389/5780 STUN NAT discovery, DNS Leak & Fake-IP check, dual-exit IP Lookup, DNS Lookup, Local Ping, Connectivity Test, Traceroute, iPerf3, DNS Benchmark, SNI Zero-Rating Scanner, Port Scanner, Live Interfaces, Traffic Usage, Cellular Radio Info, Hotspot Share, and GPS Locator.
+- **18-in-1 Network Toolbox** — Built-in diagnostic suite under **Tools → Network & Tools**, including RFC 5389/5780 STUN NAT discovery, DNS Leak & Fake-IP check, dual-exit IP Lookup, DNS Lookup, Local Ping, Connectivity Test, Traceroute, iPerf3, DNS Benchmark, SNI Zero-Rating Scanner, Port Scanner, Live Interfaces, Traffic Usage, Cellular Radio Info, Hotspot Share, and GPS Locator.
 - **Hotspot & Proxy Share Suite** — Share your active VPN tunnel over **Wi-Fi Hotspot**, **USB RNDIS**, or **Bluetooth PAN** using **Auto**, **Shizuku TUN (Rootless UID 2000)**, **Root (`iptables`)**, or **LAN Proxy** (`HTTP` / `SOCKS5`), plus zero-config [theyusa/Throne](https://github.com/theyusa/Throne) desktop pairing.
 - **Material 3 Expressive & Theme Studio** — Live miniature preview, 5 surface styles (**Pure AMOLED**, **AMOLED**, **Dark**, **Light**, **System**), Monochrome themes (**Black**, **White**, **Light Gray**), Android 12+ **Material You**, and 21+ curated seed colors plus custom HEX/RGB tuning.
 
@@ -42,7 +42,7 @@ Use Settings search to find a control. Profile badges distinguish protocol, engi
 
 1. Follow **[Installation & Upgrade](/docs/installation)** to pick `oss` or `fdroid` APKs and verify checksums.
 2. Follow **[Quick Start](/docs/quick-start)** to import your first subscription or profile and connect.
-3. Explore **[Hotspot & Proxy Share](/docs/hotspot-share)** and **[16-in-1 Network Toolbox](/docs/network-toolbox)**.
+3. Explore **[Hotspot & Proxy Share](/docs/hotspot-share)** and **[18-in-1 Network Toolbox](/docs/network-toolbox)**.
 
 ## Related guides
 

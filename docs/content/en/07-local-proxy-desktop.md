@@ -17,28 +17,24 @@ If the desktop stops connecting after a network change, copy the new Wi-Fi addre
 
 ![V4War Hotspot & Proxy Share — Local Proxy tab](../../public/screenshots/hotspot-local-proxy.webp)
 
-1. Switch to **Local Proxy → Local Proxy**.
-2. Enable **LAN Proxy Inbound** — works independently at any time without Shizuku or Root.
-3. Tap **Edit** on **Proxy Port & Authentication** to customize the listening port (default `2080`) or add a username/password.
-4. Supports **UDP-over-TCP (UoT)** and standard `HTTP` / `SOCKS5` clients.
+1. Open **Network sharing → Proxy → Share proxy**.
+2. Use **Port and sign-in → Edit** to configure credentials and a port. The default port is `2080`.
+3. Tap **Start**. Use the same port and credentials on the receiving HTTP or SOCKS5 client.
 
 ## Auto Connect (Hotspot Gateway) & Desktop Pairing
 
-![V4War Hotspot & Proxy Share — Auto Connect tab](../../public/screenshots/hotspot-auto-connect.webp)
+![V4War Hotspot & Proxy Share — Use proxy tab](../../public/screenshots/hotspot-auto-connect.webp)
 
-Use **Auto Connect (Hotspot Gateway)** to automatically turn a Wi-Fi gateway into a SOCKS5 server with zero manual IP or port entry:
+Use **Proxy → Use proxy** to automatically turn a Wi-Fi gateway into a SOCKS5 server with zero manual IP or port entry:
 
 - **Phone → Desktop ([theyusa/Throne](https://github.com/theyusa/Throne)):** Connect your Windows or Linux PC to your phone's hotspot and enable **Settings → Basic Settings → Hotspot Gateway** on desktop. Throne discovers the phone gateway automatically.
-- **Phone → Phone (V4War Client):** Enable **Auto Connect (Hotspot Gateway)** and tap **Configure** so the secondary Android device automatically connects via the hotspot gateway's SOCKS5 server.
+- **Phone → Phone (V4War Client):** Enable **Proxy → Use proxy** and tap **Configure** so the secondary Android device automatically connects via the hotspot gateway's SOCKS5 server.
 
-## Share Info & One-Tap SOCKS5 Links
+## Choose the sharing interface
 
-![V4War Hotspot & Proxy Share — Share Info tab](../../public/screenshots/hotspot-share-info.webp)
+Expand **Share → Connection type**. Choose a channel available on the device. In the Proxy tab, check the **Phone Hotspot** or **Wi-Fi LAN** section for connection details.
 
-The **Share Info** sub-tab detects both interfaces separately:
-
-- **Phone Hotspot** — Displays the active hotspot subnet IP and port when tethering is active.
-- **Wi-Fi LAN** — Displays your current local Wi-Fi IP (e.g. `10.0.2.17:2080`) with **Copy IP**, **Copy Port**, **Copy Link**, and **Share** (`socks5://...`) buttons.
+![Connection type and tethering channels](../../public/screenshots/hotspot-share-info.webp)
 
 ## Connected Devices & Diagnostic Logs
 

@@ -9,6 +9,8 @@ group: routing-protocols
 
 V4War unifies **Sing-box** and **Xray-core** inside `V4WarCore`, paired with 7 modular **[External Protocol Plugins](https://github.com/theyusa/v4war-plugins)** so the main app stays lean and 100% F-Droid compliant. You can filter all 31+ protocols in the **[Protocols & Lab](/explore)** view.
 
+Open **Profiles → ⋮ → Show** and enable **Security status** and **Core engine**. The gold Xray and blue sing-box badges identify the engine. Green badges show the security type.
+
 ![V4War Profiles List](../../public/screenshots/profiles-list.webp)
 
 ![V4War Protocol Plugins Hub](../../public/screenshots/protocol-plugins.webp)

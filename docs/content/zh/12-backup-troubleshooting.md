@@ -16,3 +16,5 @@ group: advanced
 若更新 AdBlock 后网站打不开，先查拦截记录。按核心筛选错误日志，反馈前删除密钥、订阅链接和地址。若在核心设置中启用了 PCAP 抓包，测试后请关闭。
 
 ![备份与故障排查](/screenshots/backup-webdav.webp)
+
+![AdBlock](/screenshots/adblock-overview.webp)

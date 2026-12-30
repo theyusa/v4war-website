@@ -21,3 +21,7 @@ group: routing-protocols
 
 - [Локальные настройки подписки](/docs/subscription-overrides)
 - [Адреса WARP и экспорт](/docs/warp-endpoints)
+
+В меню профилей откройте настройки отображения и включите значки защиты и ядра. Xray отмечен жёлтым цветом, sing-box — синим, тип защиты — зелёным.
+
+![Xray · sing-box · TLS](/screenshots/profiles-list.webp)

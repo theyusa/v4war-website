@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { screenshotUrl } from '../utils/screenshots'
 import { ArrowRight, BookOpen, Cpu, Download, Palette, Smartphone, Sparkles } from 'lucide-vue-next'
 import type { Locale } from '../data/content'
 import { SCREENSHOT_SHOWCASE, SITE_COPY } from '../data/content'
@@ -23,7 +24,6 @@ const emit = defineEmits<{
   navigate: [routePath: string]
 }>()
 
-const baseUrl = import.meta.env.BASE_URL || '/'
 
 function getPillarIcon(id: string) {
   if (id === 'docs') return BookOpen
@@ -109,7 +109,7 @@ function getPillarIcon(id: string) {
           >
             <div class="gallery-shot-wrap">
               <img
-                :src="`${baseUrl}${item.file}?v=3.0.0`"
+                :src="screenshotUrl(item.file, locale)"
                 :alt="item.title[locale]"
                 loading="lazy"
                 width="460"

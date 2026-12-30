@@ -1,3 +1,4 @@
+import { screenshotUrl } from './screenshots'
 import { marked } from 'marked'
 import { type Locale } from '../data/content'
 
@@ -113,7 +114,7 @@ function resolveDocMediaSrc(href: string): string {
   return `${normalizedBase}${cleaned}`
 }
 
-function renderMarkdown(markdown: string): { html: string; headings: TocHeading[] } {
+function renderMarkdown(markdown: string, locale: Locale): { html: string; headings: TocHeading[] } {
   const headings: TocHeading[] = []
   const seenIds = new Map<string, number>()
   let skippedTopH1 = false
@@ -141,10 +142,11 @@ function renderMarkdown(markdown: string): { html: string; headings: TocHeading[
   }
 
   renderer.image = ({ href, text, title }) => {
-    const resolvedSrc = resolveDocMediaSrc(href || '')
+    const resolvedSrc = href.includes('screenshots/') ? screenshotUrl(href, locale) : resolveDocMediaSrc(href)
+    const shot = href.split('/').pop()?.replace(/\.webp$/, '') || ''
     const alt = escapeHtml(text || '')
     const caption = escapeHtml(title || text || '')
-    return `<figure class="doc-figure"><div class="doc-figure-frame"><img src="${resolvedSrc}" alt="${alt}" loading="lazy" class="doc-screenshot" /></div>${caption ? `<figcaption class="doc-figcaption">${caption}</figcaption>` : ''}</figure>`
+    return `<figure class="doc-figure"><a class="doc-figure-frame" data-shot="${escapeHtml(shot)}" href="${escapeHtml(resolvedSrc)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(resolvedSrc)}" alt="${alt}" width="1080" height="2340" loading="lazy" class="doc-screenshot" /></a>${caption ? `<figcaption class="doc-figcaption">${caption}</figcaption>` : ''}</figure>`
   }
 
   renderer.link = ({ href, tokens, title }) => {
@@ -207,7 +209,7 @@ function buildDocCollection(rawMap: Record<string, string>, locale: Locale): Doc
     const fileName = path.split('/').pop() || ''
     const slug = fileName.replace(/^\d+-/, '').replace(/\.md$/i, '')
     const { meta, body } = parseFrontmatter(raw)
-    const { html, headings } = renderMarkdown(body)
+    const { html, headings } = renderMarkdown(body, locale)
     const plainText = body
       .replace(/```[\s\S]*?```/g, ' ')
       .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')

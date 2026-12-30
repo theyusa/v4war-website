@@ -110,7 +110,7 @@ export const SCREENSHOT_SHOWCASE: ScreenshotShowcaseItem[] = [
   {
     id: 'tools',
     file: 'screenshots/tools-network.webp',
-    title: { ru: "Сетевые инструменты", zh: "网络工具", fa: "ابزارهای شبکه", en: '16-in-1 Network Toolbox', tr: '16’sı 1 Arada Ağ Araçları' },
+    title: { ru: "Сетевые инструменты", zh: "网络工具", fa: "ابزارهای شبکه", en: '18-in-1 Network Toolbox', tr: '18’i 1 Arada Ağ Araçları' },
     caption: {
       ru: "Тесты DNS, NAT и скорости.",
       zh: "测试 DNS、NAT 和速度。",
@@ -270,7 +270,7 @@ export const SITE_COPY = {
     },
     metrics: [
       { value: '31+', label: { ru: "Протоколы", zh: "协议与插件", fa: "پروتکل‌ها", en: 'Protocols & Plugins', tr: 'Protokol ve Eklenti' } },
-      { value: '16', label: { ru: "Диагностика", zh: "诊断工具", fa: "ابزار عیب‌یابی", en: 'Diagnostic Toolbox', tr: 'Ağ Tanılama Aracı' } },
+      { value: '18', label: { ru: "Диагностика", zh: "诊断工具", fa: "ابزار عیب‌یابی", en: 'Diagnostic Toolbox', tr: 'Ağ Tanılama Aracı' } },
       { value: '7', label: { ru: "Плагины", zh: "多架构插件", fa: "افزونه‌ها", en: 'Multi-ABI Plugins', tr: 'Çoklu-ABI Eklenti' } },
       { value: 'UID 2000', label: { ru: "Без root", zh: "免 Root 共享", fa: "بدون روت", en: 'Rootless Shizuku TUN', tr: 'Rootsuz Shizuku TUN' } },
     ],
@@ -337,8 +337,8 @@ export const SITE_COPY = {
           ru: "Сравните режимы раздачи и изучите инструменты.",
           zh: "比较共享模式，了解网络工具。",
           fa: "حالت‌های اشتراک و ابزارها را مقایسه کنید.",
-          en: 'Compare Auto, Shizuku TUN, Root iptables & LAN Proxy backends, inspect all 16 diagnostic tools, and filter 31+ native & plugin protocols.',
-          tr: 'Auto, Shizuku TUN, Root iptables ve LAN Proxy motorlarını kıyaslayın, 16 ağ aracını ve 31+ yerleşik/eklenti protokolünü filtreleyin.',
+          en: 'Compare Auto, Shizuku TUN, Root iptables & LAN Proxy backends, inspect all 18 diagnostic tools, and filter 31+ native & plugin protocols.',
+          tr: 'Auto, Shizuku TUN, Root iptables ve LAN Proxy motorlarını kıyaslayın, 18 ağ aracını ve 31+ yerleşik/eklenti protokolünü filtreleyin.',
         },
         cta: { ru: "Изучить", zh: "开始探索", fa: "کاوش", en: 'Open Explorer', tr: 'Laboratuvarı Aç' },
         route: '/explore',
@@ -428,7 +428,7 @@ export const SITE_COPY = {
     ],
   },
   toolbox: {
-    eyebrow: { ru: "Сетевые инструменты", zh: "网络工具", fa: "ابزارهای شبکه", en: '16-in-1 Network Toolbox', tr: '16’sı 1 Arada Ağ Araç Kutusu' },
+    eyebrow: { ru: "Сетевые инструменты", zh: "网络工具", fa: "ابزارهای شبکه", en: '18-in-1 Network Toolbox', tr: '18’i 1 Arada Ağ Araç Kutusu' },
     title: {
       ru: "Диагностика сети",
       zh: "网络诊断",
@@ -1116,6 +1116,34 @@ export const TOOLBOX_ITEMS: ToolboxItem[] = [
         'OPEN  22/tcp    SSH           (19 ms)',
       ],
     },
+  },
+  {
+    id: 'resolver-compatibility',
+    title: { en: 'DNS tunnel resolvers', tr: 'DNS çözümleyicileri', ru: 'Резолверы DNS', zh: 'DNS 隧道解析器', fa: 'تحلیلگرهای DNS' },
+    badge: 'DNS',
+    summary: {
+      en: 'Compare resolver compatibility across DNS tunnel protocols.',
+      tr: 'DNS tünel protokolleri için çözümleyici uyumluluğunu karşılaştırın.',
+      ru: 'Сравните совместимость резолверов с DNS-туннелями.',
+      zh: '比较解析器与 DNS 隧道协议的兼容性。',
+      fa: 'سازگاری تحلیلگرها را با تونل‌های DNS مقایسه کنید.',
+    },
+    specs: { en: ['EDNS', 'TXT'], tr: ['EDNS', 'TXT'], ru: ['EDNS', 'TXT'], zh: ['EDNS', 'TXT'], fa: ['EDNS', 'TXT'] },
+    sampleOutput: { label: 'DNS', lines: ['DNSTT', 'SlipNet', 'MasterDNS'] },
+  },
+  {
+    id: 'warp-endpoints',
+    title: { en: 'WARP Endpoint Finder', tr: 'WARP uç noktası bulucu', ru: 'Адреса WARP', zh: 'WARP 端点', fa: 'نقطهٔ پایانی WARP' },
+    badge: 'WARP',
+    summary: {
+      en: 'Select an endpoint from a compatible profile editor.',
+      tr: 'Uyumlu profilin düzenleyicisinden bir uç nokta seçin.',
+      ru: 'Выберите адрес в редакторе профиля.',
+      zh: '从配置编辑器选择端点。',
+      fa: 'از ویرایشگر پروفایل مقصد را انتخاب کنید.',
+    },
+    specs: { en: ['Latency'], tr: ['Gecikme'], ru: ['Задержка'], zh: ['延迟'], fa: ['تأخیر'] },
+    sampleOutput: { label: 'WARP', lines: ['WireGuard / AmneziaWG', 'MASQUE', 'MASQUE Client'] },
   },
   {
     id: 'gps-locator',

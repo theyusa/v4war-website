@@ -21,3 +21,7 @@ group: routing-protocols
 
 - [تنظیمات محلی اشتراک](/docs/subscription-overrides)
 - [نقطهٔ پایانی WARP و خروجی](/docs/warp-endpoints)
+
+از منوی نمایش پروفایل‌ها وضعیت امنیت و نام هسته را فعال کنید. زرد نشان‌دهندهٔ Xray، آبی sing-box و سبز نوع امنیت است.
+
+![Xray · sing-box · TLS](/screenshots/profiles-list.webp)

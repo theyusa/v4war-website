@@ -21,6 +21,16 @@ describe('Localized guides', () => {
     })
   }
 
+  it('uses localized profile screenshots and links to their lossless originals', () => {
+    for (const code of Object.keys(languages) as Locale[]) {
+      const page = getDocPages(code).find(p => p.slug === 'protocols-subscriptions')!
+      const folder = code === 'en' ? '' : code + '/'
+      const path = '/screenshots/' + folder + 'profiles-list.webp'
+      expect(page.html).toContain('href="' + path)
+      expect(page.html).toContain('src="' + path)
+    }
+  })
+
   it('finds local titles and prioritizes specific pages', () => {
     expect(searchDocs('tr', 'WARP')[0].slug).toBe('warp-endpoints')
     expect(searchDocs('fa', 'اشتراك محلي').some(p => p.slug === 'subscription-overrides')).toBe(true)

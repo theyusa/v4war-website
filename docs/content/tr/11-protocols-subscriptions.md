@@ -9,6 +9,8 @@ group: routing-protocols
 
 V4War, `V4WarCore` içinde **Sing-box** ve **Xray-core** motorlarını birleştirir; ana APK'yı hafif ve %100 F-Droid uyumlu tutmak için 7 modüler **[Harici Protokol Eklentisi](https://github.com/theyusa/v4war-plugins)** ile genişletilir. Tüm protokolleri **[Protokoller ve Laboratuvar](/explore)** sayfasında filtreleyebilirsiniz.
 
+**Profiller → ⋮ → Göster** menüsünde **Güvenlik durumu** ve **Çekirdek adı** seçeneklerini açın. Sarı Xray ve mavi sing-box rozetleri çekirdeği, yeşil rozetler güvenlik türünü gösterir.
+
 ![V4War Profiller Ekranı](../../public/screenshots/profiles-list.webp)
 
 ![V4War Protokol Eklentileri Merkezi](../../public/screenshots/protocol-plugins.webp)
